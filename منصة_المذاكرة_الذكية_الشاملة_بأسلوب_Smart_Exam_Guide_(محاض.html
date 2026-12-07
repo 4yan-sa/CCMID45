@@ -1,0 +1,3049 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="briefing">
+  <title>منصة المذاكرة الذكية — العقود والمواصفات (المحاضرات 4، 5، 6)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper (Briefing) */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Semantic */
+      --positive: #1b6b45;
+      --positive-bg: #e7f4ec;
+      --warning: #8f5300;
+      --warning-bg: #fdf2dc;
+      --error-bg: #fcebe9;
+      --tag-warm-bg: #f5e6c4;
+      --info-bg: #e8f1f4;
+      --focus: #1f4e5f;
+
+      /* FIDIC & Category Tokens */
+      --fidic-red: #b42318;
+      --fidic-yellow: #c78800;
+      --fidic-silver: #56585c;
+      --fidic-green: #1b6b45;
+      --fidic-gold: #8f5300;
+
+      /* Data series */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'IBM Plex Sans Arabic', 'Source Serif 4', serif;
+      --font-body: 'IBM Plex Sans Arabic', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'IBM Plex Sans Arabic', 'IBM Plex Mono', monospace;
+      --font-latin-serif: 'Source Serif 4', serif;
+      --font-mono: 'IBM Plex Mono', monospace;
+
+      /* Type scale */
+      --font-scale: 1;
+      --display-size: calc(clamp(1.65rem, 1.3rem + 1.3vw, 2.35rem) * var(--font-scale));
+      --headline-size: calc(clamp(1.25rem, 1.08rem + 0.55vw, 1.55rem) * var(--font-scale));
+      --subhead-size: calc(clamp(1.0625rem, 1rem + 0.28vw, 1.2rem) * var(--font-scale));
+      --body-size: calc(clamp(0.95rem, 0.92rem + 0.16vw, 1.03rem) * var(--font-scale));
+      --label-size: 0.78rem;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Shape & Rules */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --badge-radius: 2px;
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+    }
+
+    html[data-theme="warm"] {
+      color-scheme: light;
+      --background: #f4ede0;
+      --surface-container-low: #fbf7ee;
+      --surface-container: #ebe1cf;
+      --surface-container-high: #dfd2bc;
+      --on-surface: #231f1a;
+      --on-surface-variant: #5e5548;
+      --outline: #231f1a;
+      --outline-variant: #d5c8b2;
+      --primary: #231f1a;
+      --on-primary: #fbf7ee;
+      --primary-container: #e8b004;
+      --on-primary-container: #231f1a;
+      --secondary: #1d4a57;
+      --tertiary: #784c06;
+      --positive-bg: #e2efe4;
+      --warning-bg: #f6e9ce;
+      --error-bg: #f6e1dd;
+      --tag-warm-bg: #efe0bc;
+      --info-bg: #e3ecee;
+      --focus: #1d4a57;
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --background: #121417;
+      --surface-container-low: #181b1f;
+      --surface-container: #20242a;
+      --surface-container-high: #2a3038;
+      --on-surface: #f2f0ea;
+      --on-surface-variant: #a6acb5;
+      --outline: #f2f0ea;
+      --outline-variant: #2c313a;
+      --primary: #f2f0ea;
+      --on-primary: #121417;
+      --primary-container: #f2b705;
+      --on-primary-container: #121417;
+      --secondary: #7cc4e8;
+      --tertiary: #f2b705;
+      --error: #f87171;
+      --on-error: #121417;
+      --positive: #4ade80;
+      --positive-bg: #162e24;
+      --warning: #fbbf24;
+      --warning-bg: #2c2414;
+      --error-bg: #321818;
+      --tag-warm-bg: #2f2614;
+      --info-bg: #172731;
+      --focus: #f2b705;
+      --fidic-red: #f87171;
+      --fidic-yellow: #fbbf24;
+      --fidic-silver: #cbd5e1;
+      --fidic-green: #4ade80;
+      --fidic-gold: #f2b705;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.65;
+      transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Dossier Header (Briefing) */
+    .dossier-header {
+      padding-bottom: var(--space-md);
+    }
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .dossier-bar-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--badge-radius);
+      letter-spacing: 0;
+    }
+    .dossier-meta {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      direction: ltr;
+    }
+    .title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 700;
+      line-height: 1.2;
+      margin: 0 0 var(--space-xs) 0;
+      color: var(--on-surface);
+    }
+    .standfirst {
+      font-family: var(--font-body);
+      font-size: var(--subhead-size);
+      font-weight: 600;
+      color: var(--secondary);
+      margin: 0;
+      max-width: 68ch;
+    }
+
+    /* KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .figure-label {
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-xs);
+    }
+    .figure-value {
+      font-family: var(--font-latin-serif);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-surface);
+      line-height: 1.2;
+    }
+    .figure-sub {
+      font-size: var(--label-size);
+      color: var(--secondary);
+      margin-top: var(--space-xs);
+      font-weight: 500;
+    }
+
+    /* Comfort & Control Toolbar */
+    .control-bar {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) auto auto;
+      gap: var(--space-md);
+      align-items: end;
+    }
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .control-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+    }
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) 2.5rem var(--space-sm) var(--space-md);
+      background: var(--background);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      transition: border-color var(--dur-micro) var(--ease-out);
+    }
+    .search-input:focus {
+      border-color: var(--secondary);
+    }
+    .search-icon {
+      position: absolute;
+      right: 0.75rem;
+      color: var(--on-surface-variant);
+      pointer-events: none;
+      width: 18px;
+      height: 18px;
+    }
+    .search-clear {
+      position: absolute;
+      left: 0.35rem;
+      min-width: 36px;
+      min-height: 36px;
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      border-radius: var(--rounded);
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .search-clear.visible { display: inline-flex; }
+    .btn-segment {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      background: var(--surface-container);
+      padding: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+    }
+    .seg-btn {
+      min-height: 38px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      font-weight: 600;
+      border-radius: var(--badge-radius);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .seg-btn:hover {
+      background: var(--surface-container-high);
+      color: var(--on-surface);
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+    }
+    .nav-tab {
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--body-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-tab:hover {
+      background: var(--surface-container);
+    }
+    .nav-tab.active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .nav-tab .tab-idx {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.1rem 0.4rem;
+      border-radius: var(--badge-radius);
+      font-weight: 700;
+    }
+
+    /* Search Results Panel */
+    .search-panel {
+      display: none;
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .search-panel.active { display: block; }
+    .search-results-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+    .search-hit {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .search-hit-meta {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+    }
+
+    /* Section Panels */
+    .view-panel { display: none; }
+    .view-panel.active { display: grid; gap: var(--space-lg); }
+
+    /* Pedagogical Pillar 1: Big Picture Story */
+    .big-picture-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+    .pillar-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .pillar-title-row {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .index-num {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--on-primary-container);
+      background: var(--primary-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+    }
+    .section-heading {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 700;
+      margin: 0;
+      color: var(--on-surface);
+    }
+    .story-lead {
+      font-size: calc(var(--body-size) * 1.05);
+      line-height: 1.75;
+      margin: 0;
+      max-width: 72ch;
+      color: var(--on-surface);
+    }
+
+    /* Buttons */
+    .btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      font-weight: 600;
+      font-size: var(--label-size);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover { opacity: 0.92; }
+    .btn-secondary {
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+    .btn-secondary:hover { background: var(--surface-container); }
+
+    /* Accordion Cards for Bilingual Concepts */
+    .cards-stack {
+      display: grid;
+      gap: var(--space-md);
+    }
+    .study-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      overflow: hidden;
+      container-type: inline-size;
+    }
+    .study-card.completed {
+      border-right: 4px solid var(--positive);
+    }
+    .study-card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      padding: var(--space-md) var(--space-lg);
+      background: var(--surface-container-low);
+      border-bottom: 1px solid transparent;
+    }
+    .study-card.open .study-card-header {
+      border-bottom-color: var(--outline-variant);
+    }
+    .study-card-trigger {
+      flex: 1 1 260px;
+      min-height: 44px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      text-align: right;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface);
+    }
+    .card-code {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .card-title-text {
+      font-family: var(--font-headline);
+      font-size: var(--subhead-size);
+      font-weight: 700;
+    }
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .done-toggle {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--background);
+      color: var(--on-surface-variant);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .done-toggle.checked {
+      background: var(--positive-bg);
+      color: var(--positive);
+      border-color: var(--positive);
+    }
+    .chevron-icon {
+      width: 20px;
+      height: 20px;
+      color: var(--on-surface-variant);
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    .study-card.open .chevron-icon {
+      transform: rotate(180deg);
+    }
+    .study-card-body {
+      display: none;
+      padding: var(--space-lg);
+    }
+    .study-card.open .study-card-body {
+      display: block;
+    }
+
+    /* Bilingual Split Grid inside Card */
+    .bilingual-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    @container (max-width: 680px) {
+      .bilingual-grid { grid-template-columns: 1fr; }
+    }
+    .slide-verbatim-box {
+      background: var(--surface-container);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      direction: ltr;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: calc(var(--body-size) * 0.96);
+      line-height: 1.65;
+    }
+    .box-tag {
+      display: inline-block;
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+      margin-bottom: var(--space-sm);
+      direction: rtl;
+    }
+    .tag-en {
+      background: var(--secondary);
+      color: var(--on-primary);
+    }
+    .tag-ar {
+      background: var(--tag-warm-bg);
+      color: var(--tertiary);
+    }
+    .kw {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      padding: 0.05rem 0.3rem;
+      border-radius: 2px;
+      font-weight: 700;
+    }
+    .arabic-explain-box {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .explain-text {
+      margin: 0;
+      line-height: 1.75;
+    }
+    .trap-callout {
+      background: var(--error-bg);
+      border-right: 4px solid var(--error);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+    }
+    .trap-callout-title {
+      font-weight: 700;
+      color: var(--error);
+      font-size: var(--label-size);
+      margin-bottom: var(--space-xs);
+      display: flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .trap-callout p {
+      margin: 0;
+      font-size: calc(var(--body-size) * 0.96);
+    }
+
+    /* Interactive Explorers inside Lectures */
+    .interactive-lab {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .choice-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .choice-chip.active {
+      background: var(--secondary);
+      color: var(--on-primary);
+      border-color: var(--secondary);
+    }
+    .lab-output {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    /* FIDIC Rainbow Cards */
+    .fidic-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .fidic-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border-top-width: 5px;
+      border-top-style: solid;
+    }
+    .fidic-red { border-top-color: var(--fidic-red); }
+    .fidic-yellow { border-top-color: var(--fidic-yellow); }
+    .fidic-silver { border-top-color: var(--fidic-silver); }
+    .fidic-green { border-top-color: var(--fidic-green); }
+    .fidic-gold { border-top-color: var(--fidic-gold); }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+    }
+    table.briefing-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: calc(var(--body-size) * 0.94);
+    }
+    table.briefing-table th {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      text-align: right;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--section-rule);
+      white-space: nowrap;
+    }
+    table.briefing-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+    table.briefing-table tr:last-child td { border-bottom: 0; }
+
+    /* Memory Hooks Grid */
+    .hooks-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: 3px solid var(--primary-container);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .hooks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+    .hook-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .hook-badge {
+      align-self: flex-start;
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .hook-title {
+      font-weight: 700;
+      color: var(--secondary);
+      margin: var(--space-xs) 0 0 0;
+    }
+    .hook-desc {
+      margin: 0;
+      font-size: calc(var(--body-size) * 0.95);
+    }
+
+    /* Warranty Visual Chart */
+    .warranty-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .warranty-row {
+      display: grid;
+      grid-template-columns: minmax(120px, 180px) minmax(0, 1fr) auto;
+      gap: var(--space-md);
+      align-items: center;
+    }
+    .bar-track {
+      height: 16px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--data-1);
+      border-radius: var(--badge-radius);
+    }
+    .bar-fill.peak { background: var(--data-2); }
+
+    /* Code Anatomy (03 30 00) */
+    .code-anatomy {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: var(--space-md);
+      direction: ltr;
+      padding: var(--space-md);
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+    }
+    .code-part {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: center;
+      min-width: 150px;
+    }
+    .code-digits {
+      font-family: var(--font-mono);
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--secondary);
+    }
+    .code-caption {
+      font-family: var(--font-body);
+      font-size: var(--label-size);
+      font-weight: 600;
+      direction: rtl;
+      margin-top: var(--space-xs);
+    }
+
+    /* Divisions Grid */
+    .divisions-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+      gap: var(--space-sm);
+    }
+    .div-tile {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      gap: var(--space-sm);
+      align-items: flex-start;
+    }
+    .div-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 1rem;
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.2rem 0.45rem;
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+
+    /* Quiz System */
+    .quiz-section {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-top: var(--section-rule);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .quiz-q-card {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+    .q-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .q-type-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      background: var(--info-bg);
+      color: var(--secondary);
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--badge-radius);
+    }
+    .q-prompt-en {
+      direction: ltr;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 600;
+      font-size: calc(var(--body-size) * 1.03);
+      color: var(--on-surface);
+      margin: 0;
+    }
+    .q-prompt-ar {
+      font-size: calc(var(--body-size) * 0.94);
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+    .options-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .option-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      direction: ltr;
+      text-align: left;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: calc(var(--body-size) * 0.95);
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .option-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--secondary);
+    }
+    .option-btn:disabled { cursor: default; }
+    .option-letter {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      flex-shrink: 0;
+    }
+    .option-btn.correct {
+      background: var(--positive-bg);
+      border-color: var(--positive);
+      color: var(--on-surface);
+    }
+    .option-btn.correct .option-letter {
+      background: var(--positive);
+      color: var(--on-primary);
+    }
+    .option-btn.wrong {
+      background: var(--error-bg);
+      border-color: var(--error);
+    }
+    .option-btn.wrong .option-letter {
+      background: var(--error);
+      color: var(--on-error);
+    }
+    .q-feedback {
+      display: none;
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      font-size: calc(var(--body-size) * 0.95);
+      line-height: 1.7;
+    }
+    .q-feedback.visible { display: block; }
+    .q-feedback.ok {
+      background: var(--positive-bg);
+      border-right: 4px solid var(--positive);
+    }
+    .q-feedback.bad {
+      background: var(--error-bg);
+      border-right: 4px solid var(--error);
+    }
+
+    /* Trap Table Badges */
+    .badge-ok {
+      color: var(--positive);
+      font-weight: 700;
+    }
+    .badge-trap {
+      color: var(--error);
+      font-weight: 600;
+    }
+
+    /* Progress bar */
+    .progress-track {
+      height: 10px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: var(--section-rule);
+      padding-top: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .page-grid { padding: var(--space-sm); gap: var(--space-md); }
+      .control-bar { grid-template-columns: 1fr; }
+      .warranty-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <!-- HEADER -->
+    <header class="dossier-header">
+      <div class="dossier-bar">
+        <div class="dossier-bar-right">
+          <span class="dossier-pill">SMART STUDY DOSSIER</span>
+          <span class="dossier-meta">CONTRACTS &amp; SPECIFICATIONS · L4–L6</span>
+        </div>
+        <span class="dossier-meta">PROF. ESAM M. H. ISMAEIL · KING FAISAL UNIV.</span>
+      </div>
+      <h1 class="title">منصة المذاكرة الذكية: العقود والمواصفات الهندسية</h1>
+      <p class="standfirst">دليل مرجعي وتدريبي تفاعلي للمحاضرات 4 و5 و6 — النص الإنجليزي الحرفي مقابل الفهم الهندسي، شفرات الربط الذهني المنطقي، صائد الفخاخ، وبنك الأسئلة الشامل.</p>
+    </header>
+
+    <!-- KPI PROGRESS STRIP -->
+    <section class="kpi-grid" aria-label="ملخص التقدم">
+      <div class="figure-card">
+        <div class="figure-label">نطاق المقرر</div>
+        <div class="figure-value">03 وحدات</div>
+        <div class="figure-sub">أنواع العقود · المواصفات · MasterFormat</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">بطاقات المفاهيم المنجزة</div>
+        <div class="figure-value" id="kpi-cards">0 / 17</div>
+        <div class="figure-sub">ضع علامة عند إتقان كل بطاقة</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">نتيجة اختبارات الوحدات</div>
+        <div class="figure-value" id="kpi-unit-quizzes">0 / 15</div>
+        <div class="figure-sub" id="kpi-unit-pct">دقة الإجابات: 0%</div>
+      </div>
+      <div class="figure-card">
+        <div class="figure-label">الاختبار الشامل (24 سؤالاً)</div>
+        <div class="figure-value" id="kpi-exam">0 / 24</div>
+        <div class="figure-sub" id="kpi-exam-pct">جاهز للتحدي</div>
+      </div>
+    </section>
+
+    <!-- COMFORT & SEARCH TOOLBAR -->
+    <section class="control-bar" aria-label="أدوات البحث وراحة القراءة">
+      <div class="control-group">
+        <label class="control-label" for="global-search">بحث فوري في المحاضرات، الأقسام <bdi dir="ltr">(Divisions)</bdi>، العقود، والفخاخ</label>
+        <div class="search-wrap">
+          <i data-lucide="search" class="search-icon" aria-hidden="true"></i>
+          <input type="search" id="global-search" class="search-input" placeholder="مثال: GMP, 07, Silver Book, QA, Roofing, UniFormat..." oninput="handleSearch(this.value)">
+          <button type="button" id="search-clear-btn" class="search-clear" aria-label="مسح البحث" onclick="clearSearch()">
+            <i data-lucide="x" width="16" height="16" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">حجم الخط</span>
+        <div class="btn-segment" role="group" aria-label="التحكم بحجم الخط">
+          <button type="button" class="seg-btn" id="font-sm" onclick="setFontScale(0.92, 'font-sm')">A-</button>
+          <button type="button" class="seg-btn active" id="font-md" onclick="setFontScale(1, 'font-md')">عادي</button>
+          <button type="button" class="seg-btn" id="font-lg" onclick="setFontScale(1.12, 'font-lg')">A+</button>
+        </div>
+      </div>
+
+      <div class="control-group">
+        <span class="control-label">إضاءة القراءة</span>
+        <div class="btn-segment" role="group" aria-label="اختيار سمة القراءة">
+          <button type="button" class="seg-btn active" id="theme-light" onclick="setTheme('light', 'theme-light')">نهاري</button>
+          <button type="button" class="seg-btn" id="theme-warm" onclick="setTheme('warm', 'theme-warm')">ورقي دافئ</button>
+          <button type="button" class="seg-btn" id="theme-dark" onclick="setTheme('dark', 'theme-dark')">ليلي</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE SEARCH RESULTS -->
+    <section id="search-results-panel" class="search-panel" aria-live="polite">
+      <div class="pillar-header">
+        <div class="pillar-title-row">
+          <span class="index-num">SEARCH</span>
+          <h2 class="section-heading" id="search-summary">نتائج البحث</h2>
+        </div>
+        <button type="button" class="btn btn-secondary" onclick="clearSearch()">إغلاق البحث</button>
+      </div>
+      <div id="search-results-grid" class="search-results-grid"></div>
+    </section>
+
+    <!-- PRIMARY NAVIGATION TABS -->
+    <nav class="nav-tabs" aria-label="أقسام المنهج">
+      <button type="button" class="nav-tab active" id="tab-btn-l4" onclick="switchTab('l4')">
+        <span class="tab-idx">L4</span> أنواع عقود التشييد
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-l5" onclick="switchTab('l5')">
+        <span class="tab-idx">L5</span> المواصفات الفنية
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-l6" onclick="switchTab('l6')">
+        <span class="tab-idx">L6</span> MasterFormat &amp; UniFormat
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-traps" onclick="switchTab('traps')">
+        <span class="tab-idx">TRAP</span> جدول شفرات القنص
+      </button>
+      <button type="button" class="nav-tab" id="tab-btn-exam" onclick="switchTab('exam')">
+        <span class="tab-idx">24Q</span> مربع الاختبار الشامل
+      </button>
+    </nav>
+
+    <!-- ==================== LECTURE 4 PANEL ==================== -->
+    <main id="panel-l4" class="view-panel active">
+      <section class="big-picture-box">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">01 · L4</span>
+            <h2 class="section-heading">الفكرة ببساطة: لماذا تتعدد أنواع عقود التشييد؟</h2>
+          </div>
+        </div>
+        <p class="story-lead">
+          تخيّل أنك مالك مشروع هندسي: هل تبني فيلا سكنية رسوماتها مكتملة بنسبة <bdi dir="ltr">100%</bdi> بنفس نوع العقد الذي تشيّد به طريقاً سريعاً في منطقة جبلية كميات الحفر فيها مجهولة، أو مستشفى طوارئ يجب أن يبدأ صبّ قواعده غداً قبل انتهاء التصميم؟ القاعدة الذهبية التي تحكم المحاضرة الرابعة هي <strong>ميزان توزيع المخاطر <bdi dir="ltr">(Risk Allocation)</bdi></strong>: كلما كان التصميم مكتملاً والكميات واضحة، استطاع المالك تثبيت السعر ونقل خطر التكلفة للمقاول؛ وكلما كان النطاق غامضاً أو المشروع عاجلاً، احتفظ المالك بمرونة التعديل وتحمّل قدراً أكبر من مخاطرة التكلفة.
+        </p>
+      </section>
+
+      <section class="interactive-lab" aria-label="مختبر اختيار العقد المناسب">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">LAB · L4</span>
+            <h2 class="section-heading">مختبر قرار المالك: أي عقد وكتاب FIDIC تختار؟</h2>
+          </div>
+        </div>
+        <div class="chip-row" id="l4-scenario-chips">
+          <button type="button" class="choice-chip active" onclick="selectContractScenario('villa', this)">مشروع بتصميم مكتمل وميزانية ثابتة</button>
+          <button type="button" class="choice-chip" onclick="selectContractScenario('highway', this)">طريق سريع / أنابيب بكميات غير مؤكدة</button>
+          <button type="button" class="choice-chip" onclick="selectContractScenario('lab', this)">مستشفى أبحاث سريع التصميم متطور</button>
+          <button type="button" class="choice-chip" onclick="selectContractScenario('repair', this)">صيانة طارئة أو إصلاح فوري محدود</button>
+          <button type="button" class="choice-chip" onclick="selectContractScenario('db', this)">مبنى جامعي مطلوب تسليمه بسرعة بمسؤولية موحدة</button>
+          <button type="button" class="choice-chip" onclick="selectContractScenario('epc', this)">محطة طاقة / مصفاة بتروكيماويات تسليم مفتاح</button>
+          <button type="button" class="choice-chip" onclick="selectContractScenario('ppp', this)">مشروع بنية تحتية بتمويل خاص وتشغيل <bdi dir="ltr">25</bdi> سنة</button>
+        </div>
+        <div class="lab-output" id="l4-scenario-output"></div>
+      </section>
+
+      <section>
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">02 · L4</span>
+            <h2 class="section-heading">النص الإنجليزي في السلايد مقابل الشرح وموضع الفخ</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllCards('l4', true)">فتح كل البطاقات</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleAllCards('l4', false)">طيّ الكل</button>
+          </div>
+        </div>
+        <div class="cards-stack" id="cards-l4"></div>
+      </section>
+
+      <section class="figure-card">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">FIDIC</span>
+            <h2 class="section-heading">مجموعة قوس قزح FIDIC ومصفوفة مقارنة العقود</h2>
+          </div>
+        </div>
+        <div class="fidic-grid" style="margin-bottom: var(--space-lg);">
+          <div class="fidic-card fidic-red">
+            <strong>🔴 Red Book (Construction)</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: calc(var(--body-size) * 0.92);">تصميم المالك <bdi dir="ltr">(DBB)</bdi>، المقاول ينفذ فقط. توزيع مخاطر متوازن وإدارة عبر المهندس.</p>
+          </div>
+          <div class="fidic-card fidic-yellow">
+            <strong>🟡 Yellow Book (Plant &amp; Design–Build)</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: calc(var(--body-size) * 0.92);">المقاول يصمم وينفذ <bdi dir="ltr">(DB)</bdi>. مخاطرة متوسطة على المقاول ومشاريع كهروميكانيكية/مبانٍ.</p>
+          </div>
+          <div class="fidic-card fidic-silver">
+            <strong>⚪ Silver Book (EPC / Turnkey)</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: calc(var(--body-size) * 0.92);">تسليم مفتاح للمصانع ومحطات الطاقة. أعلى مخاطرة على المقاول ويقين سعري عالٍ.</p>
+          </div>
+          <div class="fidic-card fidic-green">
+            <strong>🟢 Green Book (Short Form)</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: calc(var(--body-size) * 0.92);">مشاريع صغيرة أو بسيطة أو قصيرة المدة بقيمة مالية منخفضة نسبياً.</p>
+          </div>
+          <div class="fidic-card fidic-gold">
+            <strong>🔵 Gold Book (Design–Build–Operate)</strong>
+            <p style="margin: var(--space-xs) 0 0 0; font-size: calc(var(--body-size) * 0.92);">تصميم + بناء + تشغيل لعدة سنوات <bdi dir="ltr">(DBO)</bdi> لمحطات المياه والمرافق.</p>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>نوع العقد</th>
+                <th>اليقين السعري للمالك</th>
+                <th>مرونة النطاق</th>
+                <th>خطر التصميم</th>
+                <th>خطر التكلفة والجدول</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Lump Sum</strong></td>
+                <td>عالٍ جداً <bdi dir="ltr">(High)</bdi></td>
+                <td>منخفضة <bdi dir="ltr">(Low)</bdi></td>
+                <td>المالك</td>
+                <td>المقاول</td>
+              </tr>
+              <tr>
+                <td><strong>Unit Price</strong></td>
+                <td>متوسط <bdi dir="ltr">(Medium)</bdi></td>
+                <td>متوسطة للكميات</td>
+                <td>المالك</td>
+                <td>مشترك (الكمية للمالك / السعر للمقاول)</td>
+              </tr>
+              <tr>
+                <td><strong>Cost Plus</strong></td>
+                <td>منخفض <bdi dir="ltr">(Low)</bdi></td>
+                <td>عالية <bdi dir="ltr">(High)</bdi></td>
+                <td>المالك غالباً</td>
+                <td>المالك (التكلفة) / مشترك</td>
+              </tr>
+              <tr>
+                <td><strong>Time &amp; Materials</strong></td>
+                <td>منخفض <bdi dir="ltr">(Low)</bdi></td>
+                <td>عالية جداً</td>
+                <td>المالك غالباً</td>
+                <td>المالك (يتطلب رقابة لصيقة)</td>
+              </tr>
+              <tr>
+                <td><strong>Design–Build (DB)</strong></td>
+                <td>عالٍ</td>
+                <td>متوسطة</td>
+                <td>المقاول</td>
+                <td>المقاول</td>
+              </tr>
+              <tr>
+                <td><strong>EPC / Turnkey</strong></td>
+                <td>عالٍ جداً</td>
+                <td>منخفضة جداً</td>
+                <td>المقاول (أعلى مسؤولية)</td>
+                <td>المقاول (أقصى مخاطرة)</td>
+              </tr>
+              <tr>
+                <td><strong>PPP (BOT / BOOT / BOO)</strong></td>
+                <td>طويل الأمد</td>
+                <td>تعاقد طويل (15–30 سنة)</td>
+                <td>الشريك الخاص (SPV)</td>
+                <td>الشريك الخاص (مع التشغيل والتمويل)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="hooks-section">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">03 · 🔗</span>
+            <h2 class="section-heading">شفرات الربط الذهني المنطقي السريع — المحاضرة 4</h2>
+          </div>
+        </div>
+        <div class="hooks-grid" id="hooks-l4"></div>
+      </section>
+
+      <section class="quiz-section">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">04 · QUIZ L4</span>
+            <h2 class="section-heading">اختبر نفسك للوحدة الرابعة</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetUnitQuiz('l4', this)">إعادة اختبار الوحدة</button>
+        </div>
+        <div id="quiz-l4" class="cards-stack"></div>
+      </section>
+    </main>
+
+    <!-- ==================== LECTURE 5 PANEL ==================== -->
+    <main id="panel-l5" class="view-panel">
+      <section class="big-picture-box">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">01 · L5</span>
+            <h2 class="section-heading">الفكرة ببساطة: لماذا لا تكفي الرسومات الهندسية وحدها؟</h2>
+          </div>
+        </div>
+        <p class="story-lead">
+          لو أعطيتك مخططاً هندسياً <bdi dir="ltr">(Drawing)</bdi> مرسوماً عليه كمرة خرسانية بمقاس <bdi dir="ltr">400 × 600 mm</bdi> في السقف، فأنت عرفت <strong>الأبعاد والموقع (WHERE &amp; Geometry)</strong>؛ لكنك لا تعرف: هل الخرسانة <bdi dir="ltr">30</bdi> أم <bdi dir="ltr">40 MPa</bdi>؟ ما نوع الأسمنت؟ كم يوم المعالجة بالماء؟ وكيف نختبرها؟ هنا يأتي دور <strong>المواصفات الفنية <bdi dir="ltr">(Specifications)</bdi></strong> التي تشرح <strong>النوعية والجودة وطريقة التنفيذ والاختبار (WHAT &amp; Quality)</strong>. الرسومات والمواصفات جناحا طائر واحد لا غنى لأحدهما عن الآخر!
+        </p>
+      </section>
+
+      <section>
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">02 · L5</span>
+            <h2 class="section-heading">النص الإنجليزي في السلايد مقابل الشرح وموضع الفخ</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllCards('l5', true)">فتح كل البطاقات</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleAllCards('l5', false)">طيّ الكل</button>
+          </div>
+        </div>
+        <div class="cards-stack" id="cards-l5"></div>
+      </section>
+
+      <!-- Interactive Warranty Scale & NCR Sequence -->
+      <section class="figure-card">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">CHART · L5</span>
+            <h2 class="section-heading">مقارنة مدد الضمان القياسية <bdi dir="ltr">(Warranties)</bdi> ومسار تقرير عدم المطابقة <bdi dir="ltr">(NCR)</bdi></h2>
+          </div>
+        </div>
+        <div class="warranty-bars" style="margin-bottom: var(--space-lg);">
+          <div class="warranty-row">
+            <strong>General Construction</strong>
+            <div class="bar-track"><div class="bar-fill" style="width: 8%;"></div></div>
+            <span class="dossier-meta">1 Year</span>
+          </div>
+          <div class="warranty-row">
+            <strong>Elevators (المصاعد)</strong>
+            <div class="bar-track"><div class="bar-fill" style="width: 14%;"></div></div>
+            <span class="dossier-meta">2 Years</span>
+          </div>
+          <div class="warranty-row">
+            <strong>HVAC Equipment (التكييف)</strong>
+            <div class="bar-track"><div class="bar-fill" style="width: 28%;"></div></div>
+            <span class="dossier-meta">2–5 Years</span>
+          </div>
+          <div class="warranty-row">
+            <strong>Waterproofing (العزل المائي)</strong>
+            <div class="bar-track"><div class="bar-fill" style="width: 52%;"></div></div>
+            <span class="dossier-meta">5–10 Years</span>
+          </div>
+          <div class="warranty-row">
+            <strong>Roofing System (الأسقف)</strong>
+            <div class="bar-track"><div class="bar-fill peak" style="width: 100%;"></div></div>
+            <span class="dossier-meta">10–20 Years</span>
+          </div>
+        </div>
+
+        <div class="lab-output">
+          <strong>تسلسل إغلاق تقرير عدم المطابقة <bdi dir="ltr">(NCR Workflow — احفظ الترتيب)</bdi>:</strong>
+          <div class="chip-row" style="direction: ltr; justify-content: flex-start;">
+            <span class="dossier-pill">1. Inspection</span>
+            <span>→</span>
+            <span class="dossier-pill">2. Non-Conformance Identified</span>
+            <span>→</span>
+            <span class="dossier-pill">3. NCR Issued</span>
+            <span>→</span>
+            <span class="dossier-pill">4. Corrective Action</span>
+            <span>→</span>
+            <span class="dossier-pill">5. Re-inspection</span>
+            <span>→</span>
+            <span class="dossier-pill">6. Close-Out</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="hooks-section">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">03 · 🔗</span>
+            <h2 class="section-heading">شفرات الربط الذهني المنطقي السريع — المحاضرة 5</h2>
+          </div>
+        </div>
+        <div class="hooks-grid" id="hooks-l5"></div>
+      </section>
+
+      <section class="quiz-section">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">04 · QUIZ L5</span>
+            <h2 class="section-heading">اختبر نفسك للوحدة الخامسة</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetUnitQuiz('l5', this)">إعادة اختبار الوحدة</button>
+        </div>
+        <div id="quiz-l5" class="cards-stack"></div>
+      </section>
+    </main>
+
+    <!-- ==================== LECTURE 6 PANEL ==================== -->
+    <main id="panel-l6" class="view-panel">
+      <section class="big-picture-box">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">01 · L6</span>
+            <h2 class="section-heading">الفكرة ببساطة: لماذا نحتاج UniFormat ثم MasterFormat؟</h2>
+          </div>
+        </div>
+        <p class="story-lead">
+          تخيّل بناء مستشفى جامعي فيه آلاف البنود والمواصفات والعروض. لو كتب كل مهندس أوراق المشروع بطريقته، لَضاعت البنود وحدث تضارب في التسعير والتنفيذ! لذلك ابتكر معهد المواصفات (<bdi dir="ltr">CSI</bdi>) نظامين متكاملين يعملان في مرحلتين زمنيتين مختلفتين: في <strong>التصميم المفاهيمي المبكر</strong> نستخدم <strong>UniFormat</strong> لأننا نسأل: <em>"ما النظام الوظيفي للمبنى (أساسات، غلاف، خدمات) وكم تكلفته التقديرية؟"</em>؛ وعند <strong>التصميم التفصيلي والمواصفات وجداول الكميات</strong> ننتقل إلى <strong>MasterFormat</strong> لأننا نسأل: <em>"كيف سيُنفَّذ العمل وما المواد والمهن المطلوبة؟"</em>.
+        </p>
+      </section>
+
+      <section>
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">02 · L6</span>
+            <h2 class="section-heading">النص الإنجليزي في السلايد مقابل الشرح وموضع الفخ</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-secondary" onclick="toggleAllCards('l6', true)">فتح كل البطاقات</button>
+            <button type="button" class="btn btn-secondary" onclick="toggleAllCards('l6', false)">طيّ الكل</button>
+          </div>
+        </div>
+        <div class="cards-stack" id="cards-l6"></div>
+      </section>
+
+      <!-- Interactive MasterFormat Divisions & Anatomy Explorer -->
+      <section class="interactive-lab">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">EXPLORER · L6</span>
+            <h2 class="section-heading">تشريح رقم MasterFormat (<bdi dir="ltr">03 30 00</bdi>) ومستكشف الأقسام الأساسية</h2>
+          </div>
+        </div>
+
+        <div class="code-anatomy">
+          <div class="code-part">
+            <div class="code-digits">03</div>
+            <div class="code-caption"><strong>Division</strong><br>القسم الرئيسي (الخرسانة)</div>
+          </div>
+          <div class="code-part">
+            <div class="code-digits">30</div>
+            <div class="code-caption"><strong>Level 2 Section</strong><br>البند الفرعي (المصبوبة في الموقع)</div>
+          </div>
+          <div class="code-part">
+            <div class="code-digits">00</div>
+            <div class="code-caption"><strong>Subsection</strong><br>التفصيل الفرعي (المستوى الثالث)</div>
+          </div>
+        </div>
+
+        <div class="chip-row" id="div-filter-chips">
+          <button type="button" class="choice-chip active" onclick="filterDivisions('all', this)">كل الأقسام المطلوبة (18)</button>
+          <button type="button" class="choice-chip" onclick="filterDivisions('admin', this)">إدارة وعقود (00–01)</button>
+          <button type="button" class="choice-chip" onclick="filterDivisions('arch', this)">هيكل ومباني (02–14)</button>
+          <button type="button" class="choice-chip" onclick="filterDivisions('mep', this)">خدمات المبنى MEP (21–28)</button>
+          <button type="button" class="choice-chip" onclick="filterDivisions('site', this)">موقع وبنية تحتية (31–33)</button>
+        </div>
+        <div class="divisions-grid" id="divisions-grid"></div>
+      </section>
+
+      <!-- UniFormat Level 1 & BIM Dimensions -->
+      <section class="figure-card">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">UNIFORMAT + BIM</span>
+            <h2 class="section-heading">تصنيف UniFormat (المستوى الأول A–G) وأبعاد BIM</h2>
+          </div>
+        </div>
+        <div class="table-wrap" style="margin-bottom: var(--space-lg);">
+          <table class="briefing-table">
+            <thead>
+              <tr>
+                <th>الرمز</th>
+                <th>النظام الوظيفي (Level 1)</th>
+                <th>أمثلة عملية</th>
+                <th>شفرة التذكر</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>A</strong></td><td><bdi dir="ltr">Substructure</bdi> (تحت الأرض)</td><td>الأساسات، القواعد، جدران القبو</td><td><strong>A = الأساس</strong> أول ما يُبنى</td></tr>
+              <tr><td><strong>B</strong></td><td><bdi dir="ltr">Shell</bdi> (الغلاف والهيكل)</td><td>الهيكل الإنشائي، الواجهات، السقف</td><td><strong>B = البدن/الغلاف</strong> (Building Envelope)</td></tr>
+              <tr><td><strong>C</strong></td><td><bdi dir="ltr">Interiors</bdi> (التشطيبات الداخلية)</td><td>القواطع، الأبواب الداخلية، الأرضيات، الدهانات</td><td><strong>C = Core/Internal</strong> داخل الغلاف</td></tr>
+              <tr><td><strong>D</strong></td><td><bdi dir="ltr">Services</bdi> (الخدمات الميكانيكية والكهربائية)</td><td>المصاعد، السباكة، التكييف، الحريق، الكهرباء</td><td><strong>D = Ducts &amp; Devices</strong> خدمات التشغيل</td></tr>
+              <tr><td><strong>E</strong></td><td><bdi dir="ltr">Equipment &amp; Furnishings</bdi></td><td>المعدات الطبية، الأثاث، تجهيزات المعامل</td><td><strong>E = Equipment</strong> واضح من أول حرف</td></tr>
+              <tr><td><strong>F</strong></td><td><bdi dir="ltr">Special Construction</bdi></td><td>منشآت خاصة، غرف معزولة، هدم خاص</td><td><strong>F = Facilities Special</strong></td></tr>
+              <tr><td><strong>G</strong></td><td><bdi dir="ltr">Building Sitework</bdi></td><td>أعمال الموقع، الرصف، الشبكات الخارجية</td><td><strong>G = Grounds</strong> الموقع المحيط</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="chip-row">
+          <span class="dossier-pill">3D: Geometry</span>
+          <span class="dossier-pill">4D: Schedule / Time</span>
+          <span class="dossier-pill">5D: Cost Estimation</span>
+          <span class="dossier-pill">6D: Sustainability</span>
+          <span class="dossier-pill">7D: Facility Management (O&amp;M)</span>
+        </div>
+      </section>
+
+      <section class="hooks-section">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">03 · 🔗</span>
+            <h2 class="section-heading">شفرات الربط الذهني المنطقي السريع — المحاضرة 6</h2>
+          </div>
+        </div>
+        <div class="hooks-grid" id="hooks-l6"></div>
+      </section>
+
+      <section class="quiz-section">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">04 · QUIZ L6</span>
+            <h2 class="section-heading">اختبر نفسك للوحدة السادسة</h2>
+          </div>
+          <button type="button" class="btn btn-secondary" onclick="resetUnitQuiz('l6', this)">إعادة اختبار الوحدة</button>
+        </div>
+        <div id="quiz-l6" class="cards-stack"></div>
+      </section>
+    </main>
+
+    <!-- ==================== TRAP CHEAT SHEET PANEL ==================== -->
+    <main id="panel-traps" class="view-panel">
+      <section class="big-picture-box">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">CHEAT SHEET</span>
+            <h2 class="section-heading">جدول شفرات القنص للامتحان — الصحيح مقابل الفخ الشائع</h2>
+          </div>
+        </div>
+        <p class="story-lead">
+          هذا الجدول مصمم لاقتناص الأسئلة المخادعة (<bdi dir="ltr">AI / Multiple-Choice Traps</bdi>) التي تعتمد على تبديل كلمة واحدة أو عكس المسؤوليات بين المالك والمقاول، أو الخلط بين الأقسام وأنظمة التصنيف.
+        </p>
+      </section>
+
+      <div class="chip-row">
+        <button type="button" class="choice-chip active" onclick="filterTraps('all', this)">الكل (18)</button>
+        <button type="button" class="choice-chip" onclick="filterTraps('L4', this)">المحاضرة 4 (العقود)</button>
+        <button type="button" class="choice-chip" onclick="filterTraps('L5', this)">المحاضرة 5 (المواصفات)</button>
+        <button type="button" class="choice-chip" onclick="filterTraps('L6', this)">المحاضرة 6 (التصنيف)</button>
+      </div>
+
+      <div class="table-wrap">
+        <table class="briefing-table">
+          <thead>
+            <tr>
+              <th>الوحدة</th>
+              <th>الموضوع (<bdi dir="ltr">Topic</bdi>)</th>
+              <th>العبارة الصحيحة في الاختبار ✅</th>
+              <th>الفخ / الخيار الخاطئ ❌</th>
+              <th>الشفرة السريعة</th>
+            </tr>
+          </thead>
+          <tbody id="traps-tbody"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <!-- ==================== COMPREHENSIVE EXAM ARENA ==================== -->
+    <main id="panel-exam" class="view-panel">
+      <section class="big-picture-box">
+        <div class="pillar-header">
+          <div class="pillar-title-row">
+            <span class="index-num">ARENA · 24Q</span>
+            <h2 class="section-heading">مربع اختبر نفسك الشامل (محاكاة الاختبار النهائي)</h2>
+          </div>
+          <div class="chip-row">
+            <button type="button" class="btn btn-primary" id="review-mode-btn" onclick="toggleReviewMode()">تفعيل وضع المراجعة (إظهار الحلول)</button>
+            <button type="button" class="btn btn-secondary" onclick="resetExamArena(this)">إعادة الاختبار الشامل</button>
+          </div>
+        </div>
+        <p class="story-lead">
+          <bdi dir="ltr">24</bdi> سؤالاً متنوعاً تغطي المحاضرات 4 و5 و6 بأنماط أسئلة الاختبار الحقيقية: أسئلة النفي (<bdi dir="ltr">Which is NOT true</bdi>)، مطابقة السيناريوهات (<bdi dir="ltr">Scenario Matching</bdi>)، الترتيب (<bdi dir="ltr">Sequencing</bdi>)، والتصنيف الهندسي. اختر الإجابة الإنجليزية لتظهر لك فوراً النتيجة والتفسير التفصيلي باللغة العربية.
+        </p>
+        <div style="margin-top: var(--space-md);">
+          <div style="display:flex; justify-content:space-between; font-size: var(--label-size); font-weight:700; margin-bottom: var(--space-xs);">
+            <span id="exam-progress-text">تمت الإجابة على 0 من 24 سؤالاً</span>
+            <span id="exam-score-text">النتيجة: 0 / 24 (0%)</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="exam-progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="figure-card" style="display: grid; gap: var(--space-md);">
+        <div class="chip-row">
+          <span class="control-label" style="align-self:center;">تصفية حسب الوحدة:</span>
+          <button type="button" class="choice-chip active" onclick="filterExamLecture('all', this)">الكل</button>
+          <button type="button" class="choice-chip" onclick="filterExamLecture('L4', this)">L4: العقود</button>
+          <button type="button" class="choice-chip" onclick="filterExamLecture('L5', this)">L5: المواصفات</button>
+          <button type="button" class="choice-chip" onclick="filterExamLecture('L6', this)">L6: التصنيف</button>
+        </div>
+        <div class="chip-row">
+          <span class="control-label" style="align-self:center;">تصفية حسب نمط السؤال:</span>
+          <button type="button" class="choice-chip active" onclick="filterExamType('all', this)">كل الأنماط</button>
+          <button type="button" class="choice-chip" onclick="filterExamType('correct', this)">Which is CORRECT</button>
+          <button type="button" class="choice-chip" onclick="filterExamType('not', this)">Which is NOT true (فخ النفي)</button>
+          <button type="button" class="choice-chip" onclick="filterExamType('scenario', this)">Scenario Matching</button>
+          <button type="button" class="choice-chip" onclick="filterExamType('order', this)">Sequencing &amp; Classification</button>
+        </div>
+      </section>
+
+      <div id="exam-questions-container" class="cards-stack"></div>
+    </main>
+
+    <footer class="site-footer">
+      <span>المصدر: محاضرات مقرر العقود والمواصفات (<bdi dir="ltr">Lectures 4, 5 &amp; 6</bdi>) — أ.د. عصام محمد إسماعيل</span>
+      <span>منصة مذاكرة تفاعلية محفوظة التقدم تلقائياً</span>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+  <script>
+    // ==================== COURSE DATA (BACKTICK SAFE) ====================
+
+    const CONTRACT_SCENARIOS = {
+      villa: {
+        title: `Lump Sum (Fixed-Price) Contract — عقد المبلغ المقطوع`,
+        fidic: `FIDIC Red Book (Employer designs, Contractor builds — DBB)`,
+        risk: `المقاول يتحمل خطر ارتفاع التكاليف والأخطاء التقديرية؛ المالك يحصل على أعلى يقين سعري.`,
+        why: `التصميم مكتمل 100% قبل الطرح والميزانية محددة، لذا يضمن المالك السعر من البداية. تحذير: أي تعديلات لاحقة ستكون مكلفة.`
+      },
+      highway: {
+        title: `Unit Price Contract — عقد سعر الوحدة`,
+        fidic: `FIDIC Red Book (Measured / Re-measurement BOQ)`,
+        risk: `المالك يتحمل خطر تغيّر الكميات الفعلية؛ المقاول يتحمل خطر تسعير الوحدة وإنتاجية العمالة.`,
+        why: `الطرق والحفر والأنابيب كمياتها الدقيقة غير مؤكدة قبل التنفيذ، فيتم الدفع وفق معادلة: Unit Rate × Actual Quantity.`
+      },
+      lab: {
+        title: `Cost-Reimbursable (CPIF or GMP) — التكلفة المستردة مع حافز أو سقف أعلى`,
+        fidic: `Cost Plus / Modified Construction Contract`,
+        risk: `المالك يتحمل مخاطرة التكلفة غير الثابتة، لكن CPIF أو GMP يضبطان الإنفاق ويمنعان التضخم.`,
+        why: `يسمح بالبدء الفوري مع تطور التصميم في المشاريع البحثية والطبية المعقدة. تجنّب CPPF لأنه يقتل حافز التوفير!`
+      },
+      repair: {
+        title: `Time and Materials (T&M) — عقد الوقت والمواد`,
+        fidic: `Short Form / Daywork Schedule`,
+        risk: `المالك يتحمل خطر التكلفة والرقابة الميدانية اللصيقة؛ يفضل وضع حد أقصى لقيمة العقد (Cap).`,
+        why: `الأنسب للأعطال الطارئة والصيانة والترميم السريع بدون نطاق مرسوم مسبقاً: (Labor Hours × Hourly Rate) + Materials + Mark-up.`
+      },
+      db: {
+        title: `Design–Build (DB) Contract — عقد التصميم والبناء`,
+        fidic: `FIDIC Yellow Book (Plant & Design–Build)`,
+        risk: `تنتقل مسؤولية التصميم والتنفيذ والتنسيق لنقطة مسؤولية واحدة (المقاول)؛ يقل تحكم المالك في التفاصيل.`,
+        why: `يسمح بالتنفيذ السريع (Fast-Track) وتقليل النزاعات بين المصمم والمقاول لأن كليهما تحت سقف واحد.`
+      },
+      epc: {
+        title: `EPC / Turnkey Contract — الهندسة والمشتريات والإنشاء (تسليم مفتاح)`,
+        fidic: `FIDIC Silver Book (EPC / Turnkey Projects)`,
+        risk: `أعلى مخاطرة على المقاول في التصميم والتنفيذ والأداء؛ أعلى يقين سعري وزمني للمالك.`,
+        why: `مخصص للمصانع ومحطات الطاقة والمصافي، ويشمل الاختبار والتشغيل التجريبي (Commissioning) لتسليم منشأة عاملة فوراً.`
+      },
+      ppp: {
+        title: `Public–Private Partnership (BOT / BOOT / BOO) — الشراكة بين القطاعين`,
+        fidic: `FIDIC Gold Book (DBO) أو اتفاقيات امتياز SPV`,
+        risk: `الشريك الخاص (SPV) يموّل ويصمم ويبني ويشغّل لمدة 15–30 سنة ثم ينقل الأصل للدولة (في BOT/BOOT).`,
+        why: `يخفف العبء التمويلي عن ميزانية الدولة ويستفيد من كفاءة القطاع الخاص في التشغيل طويل الأمد.`
+      }
+    };
+
+    const LECTURE_CARDS = {
+      l4: [
+        {
+          id: `c4-1`,
+          code: `L4 · 01`,
+          title: `Lump Sum (Fixed-Price) Contract — عقد المبلغ المقطوع`,
+          en: `"A <span class="kw">Lump Sum Contract</span>, also known as a <span class="kw">Fixed-Price Contract</span>... The contractor agrees to execute all work described in the contract documents for <span class="kw">one total contract price</span>. Characteristics: Scope is clearly defined; <span class="kw">Complete design before tendering</span>; <span class="kw">Contractor assumes most cost risk</span>. Owner Advantages: <span class="kw">High cost certainty</span>. Disadvantages: <span class="kw">Changes after award can be expensive</span>."`,
+          ar: `يتعهد المقاول بإنجاز كامل نطاق العمل المحدد مقابل سعر إجمالي واحد ثابت. يمتاز بأعلى يقين في الميزانية للمالك، وبساطة الإدارة المالية، والمنافسة الواضحة عند الطرح، شريطة اكتمال التصميم تماماً قبل المناقصة.`,
+          trap: `موضع الفخ في الاختبار: لو ارتفعت أسعار الحديد أو الوقود أو العمالة أثناء التنفيذ في عقد Lump Sum، لا يحق للمقاول تلقائياً المطالبة بزيادة السعر! المقاول يتحمل المخاطر التضخمية العادية ما لم ينص العقد على بند تعديل أسعار أو يصدر أمر تغيير (Variation Order) من المالك.`
+        },
+        {
+          id: `c4-2`,
+          code: `L4 · 02`,
+          title: `Unit Price Contract — عقد سعر الوحدة`,
+          en: `"A <span class="kw">Unit Price Contract</span> establishes unit rates for measurable work items. Formula: <span class="kw">Final Payment = Unit Rate × Actual Quantity</span>. Suitable when <span class="kw">quantities are uncertain</span> (Highways, Pipelines, Earthworks). <span class="kw">Owner retains quantity risk</span>; Contractor bears unit-rate and productivity risk."`,
+          ar: `يُستخدم عندما يكون نوع الأعمال معروفاً لكن الكميات الفعلية غير مؤكدة قبل التنفيذ (مثل: الحفر، الطرق السريعة، خطوط المياه). يقدم المقاول أسعار وحدات في جدول الكميات (BOQ) ويُدفع له بناءً على القياس الفعلي في الموقع.`,
+          trap: `موضع الفخ في الاختبار: مَن يتحمل خطر تغيّر الكميات؟ المالك (Owner) هو من يتحمل خطر زيادة أو نقص الكميات الفعلية في Unit Price، بينما المقاول يتحمل خطر خطئه في حساب سعر الوحدة أو بطء إنتاجية عمالته!`
+        },
+        {
+          id: `c4-3`,
+          code: `L4 · 03`,
+          title: `Cost-Reimbursable (Cost Plus) — عقود التكلفة المستردة (CPFF / CPPF / CPIF / GMP)`,
+          en: `"Owner reimburses contractor for <span class="kw">allowable actual costs + contractor's fee</span>. Types: <span class="kw">CPFF</span> (Fixed Fee), <span class="kw">CPPF</span> (Percentage Fee — <span class="kw">weakest incentive</span>), <span class="kw">CPIF</span> (Incentive Fee — strong incentive), <span class="kw">GMP</span> (<span class="kw">Guaranteed Maximum Price</span> ceiling). Used when <span class="kw">design is incomplete</span> or urgent start is required."`,
+          ar: `يدفع المالك التكلفة الفعلية المثبتة مضافاً إليها أتعاب المقاول. يتيح بدء العمل فوراً قبل اكتمال التصميم (مثل المستشفيات البحثية أو إعادة الإعمار الطارئ)، لكنه يتطلب تدقيقاً محاسبياً مستمراً لأن السعر النهائي غير ثابت (باستثناء سقف GMP).`,
+          trap: `موضع الفخ في الاختبار: أي أنواع Cost Plus يُعد الأسوأ للمالك من حيث تحفيز المقاول على التوفير؟ الجواب هو CPPF (Percentage Fee) لأنه كلما ارتفعت التكلفة زادت أرباح المقاول! أما الأفضل لحماية المالك مع التحفيز فهما GMP (سقف سعري أقصى) وCPIF (حافز توفير).`
+        },
+        {
+          id: `c4-4`,
+          code: `L4 · 04`,
+          title: `Time and Materials (T&M) — عقد الوقت والمواد`,
+          en: `"<span class="kw">Total Payment = (Labor Hours × Hourly Rate) + Materials + Equipment + Approved Mark-up</span>. Best suited for <span class="kw">emergency repairs</span>, building maintenance, small renovations, and <span class="kw">undefined scope</span>. Requires <span class="kw">close supervision</span> and daily work records."`,
+          ar: `اتفاق يُدفع فيه للمقاول بناءً على ساعات العمل الفعلية للعمالة بسعر الساعة المتفق عليه، مضافاً إليها تكلفة المواد والمعدات وهامش ربح معتمد. مثالي للإصلاحات الطارئة والصيانة عندما يستحيل تحديد النطاق مسبقاً.`,
+          trap: `موضع الفخ في الاختبار: التمييز بين T&M و Unit Price — في Unit Price الدفع على وحدة منتج منجز (مثل SAR 40/m³ حفر)، أما في T&M فالدفع على مدخلات الوقت بالساعة والمواد، ولذا يحتاج رقابة لصيقة وسجلات يومية ووضع حد أقصى للقيمة.`
+        },
+        {
+          id: `c4-5`,
+          code: `L4 · 05`,
+          title: `Design–Build (DB) & EPC / Turnkey — العقود المتكاملة`,
+          en: `"<span class="kw">Design–Build (DB)</span>: Single organization responsible for both design and construction (<span class="kw">Single-point responsibility</span>, <span class="kw">fast-track delivery</span>, <span class="kw">FIDIC Yellow Book</span>). <span class="kw">EPC / Turnkey</span>: Engineering, Procurement, Construction, <span class="kw">Testing, Commissioning, and Handover</span> of an operational facility (Power plants, Refineries, <span class="kw">highest contractor risk</span>, <span class="kw">FIDIC Silver Book</span>)."`,
+          ar: `في DB يتعاقد المالك مع جهة واحدة للتصميم والتنفيذ مما يختصر الزمن ويمنع تبادل الاتهامات بين المصمم والمقاول. وفي EPC/Turnkey تزيد مسؤولية المقاول لتشمل الشراء والاختبار والتشغيل التجريبي (Commissioning) ليسلم للمالك منشأة جاهزة للتشغيل الفوري.`,
+          trap: `موضع الفخ في الاختبار: كلاهما يوفر Single-point responsibility ويقلل تحكم المالك بالتفاصيل، لكن EPC (Silver Book) يخص المشاريع الصناعية والطاقة ويشمل Commissioning وينقل أعلى مخاطرة للمقاول، بينما DB (Yellow Book) يخص المباني والمرافق مع احتفاظ المالك بمتطلبات الأداء.`
+        },
+        {
+          id: `c4-6`,
+          code: `L4 · 06`,
+          title: `PPP Models (BOT, BOOT, BOO) — الشراكة بين القطاعين العام والخاص`,
+          en: `"A <span class="kw">Public–Private Partnership (PPP)</span> is a long-term arrangement (<span class="kw">15–30 years</span>) via a <span class="kw">Special Purpose Vehicle (SPV)</span>. <span class="kw">BOT</span> (Build–Operate–Transfer): asset transfers at end of concession. <span class="kw">BOOT</span> (Build–Own–Operate–Transfer): private partner <span class="kw">holds ownership during concession</span> then transfers. <span class="kw">BOO</span> (Build–Own–Operate): <span class="kw">no transfer</span>; permanent private ownership."`,
+          ar: `تُستخدم لمشاريع البنية التحتية الضخمة (مطارات، طرق مدفوعة، محطات تحلية) لتمويلها من القطاع الخاص عبر شركة مشروع (SPV) واسترداد التكلفة من رسوم التشغيل خلال 15 إلى 30 سنة.`,
+          trap: `موضع الفخ في الاختبار: انتبه لحرفَي O و T! في BOT يبني ويشغل ثم ينقل دون تملك؛ في BOOT يتملك أثناء فترة الامتياز ثم ينقل للدولة؛ في BOO يغيب حرف T فلا يتم نقل الأصل للدولة أبداً!`
+        }
+      ],
+      l5: [
+        {
+          id: `c5-1`,
+          code: `L5 · 01`,
+          title: `Drawings vs Specifications & Conflicts — الرسومات مقابل المواصفات`,
+          en: `"<span class="kw">Drawings</span> show <span class="kw">Geometry, Dimensions, Layout, and WHERE</span> work is located. <span class="kw">Specifications</span> explain <span class="kw">Quality, Materials, Workmanship, Testing, and WHAT</span> is required. Both are complementary. In case of conflict, consult the contract's <span class="kw">Order of Precedence</span> clause."`,
+          ar: `الرسومات الهندسية تجيب عن سؤال: أين وكم مقاس العنصر؟ (التمثيل البصري والهندسي)، بينما المواصفات المكتوبة تجيب عن سؤال: ما نوعية المادة وجودتها وكيف تُركّب وتُختبر؟ كلاهما جزء من وثائق العقد الملزمة.`,
+          trap: `موضع الفخ في الاختبار: إذا تعارضت قيمة في الرسم (مثلاً قوة خرسانة 35 MPa) مع قيمة في المواصفات (40 MPa)، لا تخمن بنفسك؛ الإجابة النموذجية هي الرجوع لبند ترتيب الأولوية (Order of Precedence) وطلب توضيح رسمي خطي (RFI) قبل التنفيذ.`
+        },
+        {
+          id: `c5-2`,
+          code: `L5 · 02`,
+          title: `Five Types of Specifications — أنواع المواصفات الخمسة`,
+          en: `"1. <span class="kw">Prescriptive</span>: exact materials &amp; methods (Designer/Owner bears performance risk). 2. <span class="kw">Performance</span>: required <span class="kw">end-results</span> (e.g., service life ≥ 25 yrs; encourages innovation). 3. <span class="kw">Proprietary</span>: specific brand — <span class="kw">Closed</span> (1 brand only), <span class="kw">Open</span> ('or approved equal'), <span class="kw">Semi-Open</span> (listed approved brands). 4. <span class="kw">Reference</span>: ASTM, ACI, AISC, ISO, SASO, NFPA. 5. <span class="kw">Standard</span>: agency/ministry specs for repeat use."`,
+          ar: `تنقسم المواصفات لخمسة مناهج: الوصفية (Prescriptive) تقيد المقاول بالمواد والطريقة؛ الأدائية (Performance) تطلب النتيجة وتترك له الابتكار؛ التجارية (Proprietary) تسمي علامة تجارية (مغلق/مفتوح/نصف مفتوح)؛ المرجعية (Reference) تحيل إلى كود عالمي كـ ASTM؛ والقياسية (Standard) جاهزة ومعتمدة لدى الوزارات والهيئات.`,
+          trap: `موضع الفخ في الاختبار: 1) في Prescriptive إذا التزم المقاول حرفياً بالخلطة والطريقة وفشل الأداء، المالك/المصمم يتحمل المسؤولية! 2) المواصفة Closed Proprietary تقلل المنافسة وترفع السعر، أما Open فتسمح ببديل معتمد مساوٍ ('or approved equivalent').`
+        },
+        {
+          id: `c5-3`,
+          code: `L5 · 03`,
+          title: `CSI Three-Part Specification Format — التقسيم الثلاثي للمواصفة`,
+          en: `"Every specification section follows three parts: <span class="kw">Part 1 — GENERAL</span> (Scope, References, Submittals, Quality Assurance, Delivery, Storage, <span class="kw">Warranty</span>); <span class="kw">Part 2 — PRODUCTS</span> (Materials, Equipment, Manufacturers, Mixes); <span class="kw">Part 3 — EXECUTION</span> (Installation, Construction methods, <span class="kw">Field Quality Control</span>, Testing, Cleaning, Protection)."`,
+          ar: `الهيكل الاحترافي الموحد لأي بند مواصفة يتكون من ثلاثة أجزاء ثابتة: الجزء الأول (GENERAL) للإجراءات والتقديمات وضمان الجودة والضمان؛ الجزء الثاني (PRODUCTS) لتوصيف المواد الخام والمصنعين؛ الجزء الثالث (EXECUTION) لطريقة التركيب والاختبارات الميدانية والحماية.`,
+          trap: `موضع الفخ في الاختبار: التمييز بين موقع QA و QC! ضمان الجودة والتقديمات والضمانات (QA, Submittals, Warranties) مكانها Part 1 (GENERAL)، بينما اختبارات الموقع والتركيب والتنظيف (Field QC, Slump test on site, Cleaning) مكانها Part 3 (EXECUTION)!`
+        },
+        {
+          id: `c5-4`,
+          code: `L5 · 04`,
+          title: `Quality Assurance (QA) vs Quality Control (QC) — ضمان الجودة ومراقبتها`,
+          en: `"<span class="kw">QA (Quality Assurance)</span>: Planned, systematic, <span class="kw">process-oriented</span> activities <span class="kw">BEFORE construction</span> to <span class="kw">PREVENT defects</span> (ISO 9001 plant, method statements, mock-ups). <span class="kw">QC (Quality Control)</span>: Inspections &amp; testing <span class="kw">DURING/AFTER work</span> to <span class="kw">DETECT defects</span> (compressive strength, soil density, flood test)."`,
+          ar: `ضمان الجودة (QA) هو نظام وقائي يسبق التنفيذ للتأكد من أن العمليات والاعتمادات والنماذج الأولية (Mock-ups) ستمنع وقوع الخطأ؛ بينما مراقبة الجودة (QC) هي الفحوص والاختبارات المخبرية والميدانية التي تكشف وجود العيب في المنتج المنفذ.`,
+          trap: `موضع الفخ في الاختبار: الكلمة المفتاحية الفاصلة! QA = Prevent + Before + Process؛ أما QC = Detect + During/After + Product. مثال: طلب شهادة ISO 9001 لمصنع الخرسانة أو عمل Mock-up هو QA، بينما كسر مكعبات الخرسانة أو اختبار الغمر بالماء للعزل هو QC.`
+        },
+        {
+          id: `c5-5`,
+          code: `L5 · 05`,
+          title: `Specification Language, Submittals & NCR — لغة المواصفة والتقديمات`,
+          en: `"Avoid subjective/ambiguous wording (<span class="kw">'Good quality'</span>, <span class="kw">'Etc.'</span>, <span class="kw">'Suitable'</span>, <span class="kw">'As necessary'</span>). Use measurable verbs (Provide, Install, Test, Verify). <span class="kw">Shop drawings</span> prepared by contractor/fabricator require consultant approval before fabrication. <span class="kw">NCR Process</span>: Inspection → Non-Conformance Identified → NCR Issued → Corrective Action → <span class="kw">Re-inspection</span> → Close-Out."`,
+          ar: `المواصفة وثيقة قانونية لا تقبل الكلمات المطاطة غير القابلة للقياس مثل "جودة ممتازة" أو "إلخ". كما تُلزم المقاول بتقديم الرسومات التنفيذية (Shop Drawings) وعينات المواد للاعتماد قبل التصنيع، ومعالجة أي مخالفة عبر تقرير عدم المطابقة (NCR).`,
+          trap: `موضع الفخ في الاختبار: في أسئلة الصياغة الصحيحة، استبعد أي خيار يحتوي على "good quality" أو "to the satisfaction of Engineer" بدون معيار رقمي! وفي ترتيب NCR، لا يتم Close-Out إلا بعد خطوة Re-inspection.`
+        }
+      ],
+      l6: [
+        {
+          id: `c6-1`,
+          code: `L6 · 01`,
+          title: `MasterFormat: Definition & 6-Digit System — التعريف والترقيم السداسي`,
+          en: `"<span class="kw">MasterFormat</span> classifies construction information according to <span class="kw">WORK RESULTS</span> ('<span class="kw">How is the building constructed?</span>'). Expanded to <span class="kw">50 Divisions in 2004</span>. Six-digit numbering: <span class="kw">XX YY ZZ</span> (First 2 digits = <span class="kw">Division</span>; Middle 2 = <span class="kw">Level 2 Section</span>; Last 2 = <span class="kw">Subsection</span>, e.g., <span class="kw">03 30 00</span> Cast-in-Place Concrete)."`,
+          ar: `طوّره معهد CSI لتنظيم المواصفات التفصيلية وجداول الكميات (BOQ) وأوامر التوريد بناءً على "نتائج العمل والمواد" (كيف يُبنى المشروع؟). تطور في نسخة 2004 إلى 50 قسماً بنظام ترقيم من 6 خانات (3 أزواج).`,
+          trap: `موضع الفخ في الاختبار: سؤال مقارن شهير — MasterFormat ينظم العمل وفق Work Results (نتائج العمل/المواد)، بينما UniFormat ينظم وفق Building Systems / Functional Elements (الأنظمة الوظيفية). وتاريخ التوسع إلى 50 قسماً هو عام 2004.`
+        },
+        {
+          id: `c6-2`,
+          code: `L6 · 02`,
+          title: `Division 00 vs Division 01 — الفرق بين القسم 00 والقسم 01`,
+          en: `"<span class="kw">Division 00 (Procurement and Contracting Requirements)</span>: Invitation to bid, instructions to bidders, bid forms, contract agreement, conditions of contract. <span class="kw">Division 01 (General Requirements)</span> — called '<span class="kw">Project Administration Division</span>': submittals, QA, temporary facilities, meetings, schedules, closeout."`,
+          ar: `القسم 00 يضم الوثائق القانونية والتعاقدية وإجراءات الطرح والمناقصة (وليس بنوداً فنية)، بينما القسم 01 هو "قسم إدارة المشروع" ويشمل الإجراءات المشتركة التي تحكم تنفيذ جميع الأقسام الفنية من 02 إلى 49 مثل التقديمات والخدمات المؤقتة والتسليم.`,
+          trap: `موضع الفخ في الاختبار: أين توضع شروط العقد ومستندات المناقصة؟ في Division 00. وأين توضع إجراءات التقديمات (Submittals) والمرافق المؤقتة (Temporary Facilities) وإغلاق المشروع؟ في Division 01!`
+        },
+        {
+          id: `c6-3`,
+          code: `L6 · 03`,
+          title: `Key Technical Divisions (02–33) — الأقسام الفنية الحرجة`,
+          en: `"<span class="kw">02</span> Existing Conditions | <span class="kw">03</span> Concrete | <span class="kw">04</span> Masonry | <span class="kw">05</span> Metals | <span class="kw">07</span> Thermal &amp; Moisture Protection | <span class="kw">08</span> Openings | <span class="kw">09</span> Finishes | <span class="kw">14</span> Conveying Equipment | <span class="kw">21</span> Fire Suppression | <span class="kw">22</span> Plumbing | <span class="kw">23</span> HVAC | <span class="kw">26</span> Electrical | <span class="kw">28</span> Electronic Safety &amp; Security | <span class="kw">31</span> Earthwork | <span class="kw">32</span> Exterior Improvements | <span class="kw">33</span> Utilities."`,
+          ar: `تدرج منطقي لأعمال المبنى: يبدأ بحالة الموقع القائمة (02) والخرسانة والطوب والحديد (03–05)، ثم العزل والفتحات والتشطيبات (07–09) والمصاعد (14)، ثم خدمات MEP في العشرينات (21–28)، ثم أعمال الموقع الخارجي والبنية التحتية في الثلاثينات (31–33).`,
+          trap: `موضع الفخ في الاختبار: 1) الحفر والتسوية (Excavation/Earthwork) هو Division 31 وليس 02! 2) العزل المائي والحراري (Waterproofing & Roofing) هو Division 07 وليس 09! 3) إطفاء الحريق بالرشاشات هو 21، بينما إنذار الحريق والكاميرات هو 28!`
+        },
+        {
+          id: `c6-4`,
+          code: `L6 · 04`,
+          title: `UniFormat & 4-Level Hierarchy — نظام UniFormat والتسلسل الهرمي`,
+          en: `"<span class="kw">UniFormat</span> (CSI &amp; CSC) organizes by <span class="kw">BUILDING SYSTEMS / Functional Elements</span> ('<span class="kw">What building system performs this function?</span>'). Used in <span class="kw">conceptual design &amp; preliminary cost estimating</span>. 4 Levels: <span class="kw">Level 1</span> Major System (A–G) → <span class="kw">Level 2</span> Subsystem → <span class="kw">Level 3</span> Individual Element → <span class="kw">Level 4</span> Detailed Component."`,
+          ar: `نظام وظيفي يُستخدم في المراحل المبكرة (دراسات الجدوى والتصميم المفاهيمي والتكلفة المبدئية) قبل وجود رسومات تفصيلية، ويُرتب المبنى من الأساسات (A) إلى الموقع العام (G) عبر أربعة مستويات متدرجة من العام إلى الخاص.`,
+          trap: `موضع الفخ في الاختبار: لا تستخدم UniFormat لكتابة المواصفات التنفيذية التفصيلية أو تسعير الـ BOQ النهائي؛ دوره في المرحلة المبكرة (Conceptual/Preliminary Estimating)، أما التفصيل الميداني فهو دور MasterFormat.`
+        },
+        {
+          id: `c6-5`,
+          code: `L6 · 05`,
+          title: `MasterFormat vs UniFormat vs OmniClass & BIM`,
+          en: `"<span class="kw">MasterFormat</span> = Work Results (Detailed Design/Construction). <span class="kw">UniFormat</span> = Functional Elements (Early/Conceptual). <span class="kw">OmniClass</span> = Comprehensive multi-table system for <span class="kw">BIM and full facility lifecycle</span>. BIM Dimensions: <span class="kw">3D</span> Geometry, <span class="kw">4D</span> Scheduling, <span class="kw">5D</span> Cost Estimation, <span class="kw">6D</span> Sustainability, <span class="kw">7D</span> Facility Management."`,
+          ar: `نظام OmniClass هو الإطار الشامل متعدد الجداول المصمم لبيئة النمذجة الرقمية BIM وإدارة دورة حياة المبنى، وهو يدمج تصنيفات MasterFormat وUniFormat معاً. وتتكامل بياناته مع أبعاد BIM الزمنية (4D) والمالية (5D) والتشغيلية (7D).`,
+          trap: `موضع الفخ في الاختبار: الخلط بين 4D و 5D! تذكّر أن 4D يخص الجدول الزمني (Time/Schedule) بينما 5D يخص تقدير التكلفة (Cost Estimation).`
+        }
+      ]
+    };
+
+    const MEMORY_HOOKS = {
+      l4: [
+        { badge: `شفرة LUMP`, title: `Lump Sum = لقمة واحدة مقفولة`, desc: `بما أن المالك يأكل لقمة واحدة بسعر مقفول، يجب أن تكون الطبخة (التصميم) ناضجة 100% قبل التوقيع، والمقاول يبلع أي زيادة مفاجئة في السعر.` },
+        { badge: `شفرة U`, title: `Unit Price = U = Uncertain Quantities`, desc: `حرف U في Unit يذكرك بكلمة Uncertain (كميات غير مؤكدة مثل الحفر والطرق). المالك يتحمل خطر تغيّر الكمية، والمقاول يتحمل سعر الوحدة.` },
+        { badge: `شفرة CPPF`, title: `P = Percentage = Problem للمالك!`, desc: `في Cost Plus Percentage Fee، كلما زادت فاتورة المقاول زادت عمولته بالنسبة المئوية! لذا هو أضعف حافز للتوفير؛ عكس CPIF (Incentive = إنجاز) وGMP (جدار حماية أقصى).` },
+        { badge: `شفرة ألوان FIDIC`, title: `أحمر تقليدي · أصفر تصميم وبناء · فضي مصانع`, desc: `Red = تقليدي DBB (المالك يصمم). Yellow = خوذة المصمم والمقاول معاً DB. Silver = معدن المصانع الثقيلة EPC. Green = مشروع صغير أخضر. Gold = تشغيل يدر ذهباً DBO.` },
+        { badge: `شفرة حروف PPP`, title: `O = Own (ملكية) · T = Transfer (إرجاع للدولة)`, desc: `BOT: لا تملك، لكن يُعاد للدولة. BOOT: تملك مؤقت (O) ثم يُعاد للدولة (T). BOO: بدون T = لا يعود للدولة أبداً (يبقى ملكاً خاصاً).` }
+      ],
+      l5: [
+        { badge: `شفرة D vs S`, title: `Drawings = Dimensions & WHERE | Specs = Standards & WHAT`, desc: `الرسومات (D) ترسم المكان والأبعاد (WHERE)، والمواصفات (S) تشرح المعايير والجودة والاختبار (WHAT).` },
+        { badge: `شفرة G-P-E`, title: `أجزاء المواصفة الثلاثة بالترتيب الزمني`, desc: `1) General: قوانين وتقديمات وضمان قبل البدء ← 2) Products: توريد المواد ← 3) Execution: تركيب واختبار موقعي وتنظيف.` },
+        { badge: `شفرة QA vs QC`, title: `QA = Avoid / Ahead | QC = Check / Catch`, desc: `QA (A) يبدأ بحرف A = Ahead / Avoid (وقائي قبل الصب: ISO 9001, Mock-up). QC (C) يبدأ بحرف C = Check / Catch (كشف العيب بالفحص والاختبار: مكعبات، دمك تربة).` },
+        { badge: `شفرة P-P-P`, title: `الـ 3 P في أنواع المواصفات`, desc: `Prescriptive = Prescription (وصفة طبيب إلزامية بالمكونات) | Performance = النتيجة والأداء فقط | Proprietary = Product Brand (علامة تجارية: مغلقة/مفتوحة/نصف مفتوحة).` },
+        { badge: `شفرة الضمانات`, title: `السلم التصاعدي للضمان (1 ← 2 ← 5 ← 10 ← 20)`, desc: `عام (1) ← مصاعد (2) ← تكييف (2–5) ← عزل مائي (5–10) ← أسقف Roofing (10–20). كلما تعرض العنصر للشمس والمطر زاد ضمانه!` }
+      ],
+      l6: [
+        { badge: `شفرة M vs U`, title: `MasterFormat = Methods/Work Results | UniFormat = Useful Systems`, desc: `القاعدة: يبدأ المشروع بفكرة ونظام وظيفي (UniFormat = أولاً في الجدوى والتقدير الأولي)، ثم ينتقل لتفصيل التنفيذ والمواد (MasterFormat = لاحقاً في المواصفات والـ BOQ).` },
+        { badge: `شفرة A–G`, title: `رحلة البناء من الأساسات (A) إلى الحديقة (G)`, desc: `A = الأساس (Substructure) ← B = البدن/الغلاف (Shell) ← C = جوه (Interiors) ← D = خدمات (Services: Ducts) ← E = أثاث ومعدات (Equipment) ← F = خاص ← G = الموقع المحيط (Grounds).` },
+        { badge: `شفرة 00 vs 01`, title: `00 أوراق ما قبل التوقيع | 01 إدارة ما بعد التوقيع`, desc: `القسم 00 هو ملف المناقصة والعقد (قبل البدء)، والقسم 01 هو مكتب إدارة الموقع والاجتماعات والتقديمات (أثناء التنفيذ).` },
+        { badge: `شفرة العشرينات والثلاثينات`, title: `21–28 داخل المبنى (MEP) | 31–33 خارج المبنى (Site)`, desc: `21 إطفاء (حماية الأرواح أولاً!)، 22 سباكة، 23 تكييف، 26 كهرباء، 28 أمن وإنذار إلكتروني. و31 حفر وتراب، 32 رصف وتجميل، 33 شبكات مياه وصرف.` },
+        { badge: `شفرة أبعاد BIM`, title: `3D شكل ← 4D زمن ← 5D فلوس ← 6D بيئة ← 7D صيانة`, desc: `الزمن هو البعد الرابع (4D)، والمال/التكلفة هو البعد الخامس (5D)، والاستدامة (6D)، وتشغيل المبنى 24/7 هو (7D).` }
+      ]
+    };
+
+    const MASTERFORMAT_DIVISIONS = [
+      { num: `00`, name: `Procurement and Contracting Requirements`, ar: `متطلبات الطرح والتعاقد (وثائق المناقصة والعقد)`, cat: `admin` },
+      { num: `01`, name: `General Requirements`, ar: `المتطلبات العامة ("قسم إدارة المشروع": التقديمات، الجودة، المرافق المؤقتة)`, cat: `admin` },
+      { num: `02`, name: `Existing Conditions`, ar: `الأوضاع القائمة (الهدم، مسح الموقع، إزالة المواد الخطرة)`, cat: `arch` },
+      { num: `03`, name: `Concrete`, ar: `الخرسانة (الشدات، التسليح، الخرسانة المصبوبة، مسبقة الصب)`, cat: `arch` },
+      { num: `04`, name: `Masonry`, ar: `أعمال البناء والطوب والحجر`, cat: `arch` },
+      { num: `05`, name: `Metals`, ar: `المعادن والحديد الإنشائي`, cat: `arch` },
+      { num: `07`, name: `Thermal and Moisture Protection`, ar: `العزل الحراري والمائي والأسقف (Roofing & Waterproofing)`, cat: `arch` },
+      { num: `08`, name: `Openings`, ar: `الفتحات (الأبواب، النوافذ، الواجهات الزجاجية)`, cat: `arch` },
+      { num: `09`, name: `Finishes`, ar: `التشطيبات (البلاط، الدهانات، الجبس، الأرضيات)`, cat: `arch` },
+      { num: `14`, name: `Conveying Equipment`, ar: `معدات النقل الرأسي (المصاعد والسلالم المتحركة)`, cat: `arch` },
+      { num: `21`, name: `Fire Suppression`, ar: `إطفاء الحريق (الرشاشات، المضخات، أنظمة الإخماد)`, cat: `mep` },
+      { num: `22`, name: `Plumbing`, ar: `السباكة والتمديدات الصحية`, cat: `mep` },
+      { num: `23`, name: `HVAC`, ar: `التكييف والتهوية والتدفئة`, cat: `mep` },
+      { num: `26`, name: `Electrical`, ar: `الأعمال الكهربائية والإنارة والقوى`, cat: `mep` },
+      { num: `28`, name: `Electronic Safety and Security`, ar: `الأمن والسلامة الإلكترونية (إنذار الحريق، الكاميرات CCTV، التحكم بالدخول)`, cat: `mep` },
+      { num: `31`, name: `Earthwork`, ar: `الأعمال الترابية (الحفر، الردم، الدمك، تدعيم التربة)`, cat: `site` },
+      { num: `32`, name: `Exterior Improvements`, ar: `التحسينات الخارجية (الرصف، الأسفلت، تنسيق الحدائق)`, cat: `site` },
+      { num: `33`, name: `Utilities`, ar: `المرافق والبنية التحتية (شبكات المياه، الصرف، خطوط الطاقة)`, cat: `site` }
+    ];
+
+    const TRAP_ROWS = [
+      { lec: `L4`, topic: `Lump Sum Price Escalation`, ok: `Contractor bears ordinary material/labor cost increases unless a price-adjustment clause exists.`, trap: `Contractor automatically gets extra payment if steel prices rise.`, anchor: `لقمة مقفولة` },
+      { lec: `L4`, topic: `Unit Price Risk Split`, ok: `Owner bears quantity variation risk; Contractor bears unit-rate & productivity risk.`, trap: `Contractor bears quantity risk in Unit Price contracts.`, anchor: `U = Uncertain Quantities` },
+      { lec: `L4`, topic: `Cost Plus Incentives`, ok: `CPPF gives the WEAKEST cost-saving incentive; CPIF and GMP give the STRONGEST.`, trap: `CPPF strongly motivates the contractor to cut costs.`, anchor: `CPPF = Problem للمالك` },
+      { lec: `L4`, topic: `T&M vs Unit Price`, ok: `T&M pays by labor hours + actual materials + markup for undefined/emergency scope.`, trap: `T&M pays per measured cubic meter of excavation from a BOQ.`, anchor: `ساعات × أجر = طوارئ` },
+      { lec: `L4`, topic: `FIDIC Books Mapping`, ok: `Red = DBB (Employer design); Yellow = DB; Silver = EPC/Turnkey; Gold = DBO.`, trap: `FIDIC Silver Book is for Employer-designed DBB buildings.`, anchor: `Silver = مصانع ثقيلة EPC` },
+      { lec: `L4`, topic: `PPP Ownership & Transfer`, ok: `BOOT = Owns during concession then transfers; BOO = Permanent private ownership (NO transfer).`, trap: `BOO transfers the asset back to the government after 25 years.`, anchor: `بلا T = بلا Transfer` },
+      { lec: `L5`, topic: `Drawings vs Specifications`, ok: `Drawings show WHERE & geometry; Specifications explain WHAT, materials & quality.`, trap: `Drawings govern quality & testing standards while specs show dimensions.`, anchor: `D=Dimensions / S=Standards` },
+      { lec: `L5`, topic: `Drawing-Spec Conflict`, ok: `Consult the contract's Order of Precedence clause and issue an RFI.`, trap: `Always follow whichever document specifies the cheaper material.`, anchor: `Order of Precedence` },
+      { lec: `L5`, topic: `Prescriptive vs Performance`, ok: `Prescriptive restricts contractor to exact materials/methods; Performance specifies end-results.`, trap: `Prescriptive specifications give contractor full freedom to innovate.`, anchor: `وصفة طبيب vs نتيجة` },
+      { lec: `L5`, topic: `Proprietary Subtypes`, ok: `Closed = 1 brand only; Open = named brand "or approved equal"; Semi-Open = listed 2–3 brands.`, trap: `Closed proprietary specifications encourage wide price competition.`, anchor: `Closed = مقفول على واحد` },
+      { lec: `L5`, topic: `CSI 3-Part Format`, ok: `Part 1 General (Submittals, QA, Warranties); Part 2 Products; Part 3 Execution (Field QC, Testing).`, trap: `Warranties and Submittals belong in Part 3 Execution.`, anchor: `G-P-E بالترتيب الزمني` },
+      { lec: `L5`, topic: `QA vs QC`, ok: `QA prevents defects BEFORE work (process); QC detects defects DURING/AFTER work (product).`, trap: `Concrete compressive cylinder testing is a QA activity.`, anchor: `QA=Avoid / QC=Check` },
+      { lec: `L5`, topic: `Specification Wording`, ok: `Avoid vague words like "good quality", "suitable", "etc."; use measurable requirements.`, trap: `Writing "to the satisfaction of Engineer" is ideal without test criteria.`, anchor: `أرقام قابلة للقياس` },
+      { lec: `L5`, topic: `NCR Sequence`, ok: `Inspection → Identified → NCR Issued → Corrective Action → Re-inspection → Close-Out.`, trap: `Close-Out happens immediately after NCR is issued before re-inspection.`, anchor: `لا إغلاق قبل Re-inspection` },
+      { lec: `L6`, topic: `MasterFormat vs UniFormat Basis`, ok: `MasterFormat organizes by WORK RESULTS; UniFormat organizes by FUNCTIONAL BUILDING SYSTEMS.`, trap: `MasterFormat organizes by functional systems for conceptual estimates.`, anchor: `M=Methods / U=Systems` },
+      { lec: `L6`, topic: `MasterFormat Evolution & Code`, ok: `50 Divisions since 2004; 6-digit format: Division (2) + Section (2) + Subsection (2).`, trap: `MasterFormat has 16 divisions and uses a 4-digit code.`, anchor: `2004 = 50 Divisions` },
+      { lec: `L6`, topic: `Tricky MasterFormat Divisions`, ok: `07 = Waterproofing/Roofing; 14 = Elevators; 21 = Fire Suppression; 28 = Fire Alarm; 31 = Earthwork.`, trap: `Excavation is Division 02 and Waterproofing is Division 09.`, anchor: `31=تراب | 07=عزل | 21=رشاش | 28=إنذار` },
+      { lec: `L6`, topic: `BIM Dimensions`, ok: `3D = Geometry; 4D = Schedule/Time; 5D = Cost Estimation; 6D = Sustainability; 7D = O&M.`, trap: `4D represents Cost Estimation and 5D represents Scheduling.`, anchor: `4D وقت · 5D فلوس` }
+    ];
+
+    const UNIT_QUIZZES = {
+      l4: [
+        {
+          id: `u4-1`,
+          type: `Which is CORRECT`,
+          en: `Under a standard Lump Sum contract, if steel and labor prices rise unexpectedly during construction, which of the following is CORRECT?`,
+          ar: `في عقد المبلغ المقطوع القياسي، إذا ارتفعت أسعار الحديد والعمالة بشكل غير متوقع أثناء التنفيذ، أي العبارات صحيحة؟`,
+          opts: [
+            `The owner must automatically reimburse all cost increases.`,
+            `The contractor generally bears ordinary cost escalations unless a price-adjustment clause or variation exists.`,
+            `The contract automatically converts into a Cost Plus contract.`,
+            `The consultant pays the price difference from design fees.`
+          ],
+          ans: 1,
+          exp: `في عقد Lump Sum يتحمل المقاول مخاطر تقلبات التكلفة العادية (B)، ولا يستحق زيادة تلقائية إلا بوجود بند تعديل أسعار في العقد أو أمر تغيير (Variation). الخيارات A و C و D فخاخ شائعة.`
+        },
+        {
+          id: `u4-2`,
+          type: `Scenario Matching`,
+          en: `A highway agency needs to construct 45 km of road through rocky terrain where exact excavation quantities cannot be determined beforehand. Which contract is MOST suitable?`,
+          ar: `هيئة طرق تريد تنفيذ 45 كم عبر تضاريس صخرية كميات الحفر فيها غير محددة بدقة مسبقاً. أي عقد هو الأنسب؟`,
+          opts: [
+            `Lump Sum Fixed-Price Contract`,
+            `Time and Materials (T&M) Contract`,
+            `Unit Price Contract`,
+            `Cost Plus Percentage Fee (CPPF)`
+          ],
+          ans: 2,
+          exp: `عقد سعر الوحدة Unit Price (C) هو الأنسب للطرق والحفر والأنابيب حيث الكميات غير مؤكدة ويُدفع فيها بناءً على القياس الفعلي في الجدول (BOQ).`
+        },
+        {
+          id: `u4-3`,
+          type: `Which is NOT true`,
+          en: `Which of the following is NOT true regarding Cost-Reimbursable (Cost Plus) contracts?`,
+          ar: `أي العبارات التالية غير صحيحة (NOT true) بخصوص عقود التكلفة المستردة؟`,
+          opts: [
+            `They allow construction to begin before design is fully completed.`,
+            `Cost Plus Percentage Fee (CPPF) gives the contractor the strongest financial incentive to reduce costs.`,
+            `Guaranteed Maximum Price (GMP) sets an upper cost ceiling protecting the owner.`,
+            `They require close cost auditing and transparent accounting records.`
+          ],
+          ans: 1,
+          exp: `العبارة الخاطئة المطلوبة هي (B): لأن CPPF يعطي أضعف حافز (Weakest incentive) على التوفير، إذ كلما زادت التكلفة زاد أجر المقاول بالنسبة المئوية! بقية الخيارات صحيحة تماماً.`
+        },
+        {
+          id: `u4-4`,
+          type: `Scenario Matching`,
+          en: `An energy client wants a fully operational power plant including engineering, procurement, construction, testing, and commissioning, with maximum contractor risk. Which FIDIC Book applies?`,
+          ar: `عميل طاقة يريد محطة كهرباء عاملة بالكامل شاملة التصميم والشراء والبناء والاختبار والتشغيل بأقصى مخاطرة على المقاول. أي كتاب FIDIC يطبق؟`,
+          opts: [
+            `FIDIC Red Book`,
+            `FIDIC Yellow Book`,
+            `FIDIC Silver Book`,
+            `FIDIC Green Book`
+          ],
+          ans: 2,
+          exp: `كتاب Silver Book (C) مخصص لمشاريع EPC / Turnkey الصناعية ومحطات الطاقة بأعلى مسؤولية ومخاطرة على المقاول. Red للـ DBB، وYellow للـ DB، وGreen للمشاريع الصغيرة.`
+        },
+        {
+          id: `u4-5`,
+          type: `Classification`,
+          en: `How does a BOO (Build–Own–Operate) PPP model differ from BOT and BOOT?`,
+          ar: `بم يختلف نموذج BOO عن نموذجي BOT و BOOT في الشراكات؟`,
+          opts: [
+            `In BOO, the government finances 100% of construction costs.`,
+            `In BOO, ownership transfers to the public authority immediately after construction.`,
+            `In BOO, the private partner retains permanent ownership with no transfer back to the public authority.`,
+            `BOO applies only to small residential maintenance projects.`
+          ],
+          ans: 2,
+          exp: `غياب حرف T (Transfer) في BOO يعني أن الشريك الخاص يبني ويتملك ويشغل بشكل دائم دون نقل الأصل للدولة (C)، عكس BOT و BOOT.`
+        }
+      ],
+      l5: [
+        {
+          id: `u5-1`,
+          type: `Which is CORRECT`,
+          en: `Which statement accurately describes the complementary relationship between construction drawings and specifications?`,
+          ar: `أي عبارة تصف بدقة العلاقة التكاملية بين الرسومات الهندسية والمواصفات؟`,
+          opts: [
+            `Drawings replace specifications whenever materials are labeled.`,
+            `Drawings show geometry, dimensions, and WHERE work is located; specifications explain quality, materials, testing, and WHAT is required.`,
+            `Specifications illustrate building elevations while drawings define ASTM test methods.`,
+            `Specifications only apply to electrical works.`
+          ],
+          ans: 1,
+          exp: `القاعدة الذهبية: الرسومات توضح الهندسة والأبعاد وأين يقع العمل (WHERE)، والمواصفات توضح الجودة والمواد والاختبار وما المطلوب (WHAT) — الخيار (B).`
+        },
+        {
+          id: `u5-2`,
+          type: `Scenario Matching`,
+          en: `A specification requires a curtain wall system to achieve a minimum 25-year service life, zero water penetration, and a specified wind-load resistance without naming a product or installation method. What type is this?`,
+          ar: `تطلب المواصفة من الواجهة الزجاجية عمراً افتراضياً لا يقل عن 25 عاماً وعدم نفاذ للماء ومقاومة رياح محددة دون تسمية منتج أو طريقة تركيب. ما نوعها؟`,
+          opts: [
+            `Prescriptive Specification`,
+            `Closed Proprietary Specification`,
+            `Performance Specification`,
+            `Reference Specification`
+          ],
+          ans: 2,
+          exp: `تحديد النتائج النهائية المطلوبة (الأداء) وترك حرية التصميم والحل للمقاول هو تعريف المواصفة الأدائية Performance Specification (C).`
+        },
+        {
+          id: `u5-3`,
+          type: `Which is NOT true`,
+          en: `Which of the following is NOT true about Quality Assurance (QA) versus Quality Control (QC)?`,
+          ar: `أي العبارات التالية غير صحيحة حول ضمان الجودة (QA) ومراقبة الجودة (QC)؟`,
+          opts: [
+            `QA is process-oriented and focuses on preventing defects before construction.`,
+            `QC is product-oriented and detects defects through inspections and tests during or after construction.`,
+            `Requiring an ISO 9001 certified concrete batching plant and pre-construction mock-ups are examples of QA.`,
+            `Conducting concrete compressive strength testing at 28 days is classified as QA.`
+          ],
+          ans: 3,
+          exp: `العبارة الخاطئة هي (D): فاختبار مقاومة الضغط للخرسانة بعد الصب في المختبر يُعد فحص منتج لاكتشاف العيوب، أي أنه QC وليس QA!`
+        },
+        {
+          id: `u5-4`,
+          type: `Classification`,
+          en: `In the CSI Three-Part Specification Format, where are Warranty requirements, Submittals, and Field Quality Control tests located respectively?`,
+          ar: `في التنسيق الثلاثي لـ CSI، أين تقع متطلبات الضمان، التقديمات، واختبارات مراقبة الجودة الميدانية على الترتيب؟`,
+          opts: [
+            `Part 1 General, Part 1 General, Part 3 Execution`,
+            `Part 2 Products, Part 1 General, Part 3 Execution`,
+            `Part 3 Execution, Part 2 Products, Part 1 General`,
+            `Part 1 General, Part 2 Products, Part 2 Products`
+          ],
+          ans: 0,
+          exp: `الضمانات والتقديمات وضمان الجودة تقع في Part 1 (GENERAL)، بينما اختبارات الموقع الميدانية (Field QC) تقع في Part 3 (EXECUTION) — الخيار (A).`
+        },
+        {
+          id: `u5-5`,
+          type: `Sequencing`,
+          en: `What is the correct chronological sequence for closing out a Non-Conformance Report (NCR)?`,
+          ar: `ما الترتيب الزمني الصحيح لإغلاق تقرير عدم المطابقة (NCR)؟`,
+          opts: [
+            `NCR Issued → Inspection → Close-Out → Corrective Action → Re-inspection`,
+            `Inspection → Non-Conformance Identified → NCR Issued → Corrective Action → Re-inspection → Close-Out`,
+            `Corrective Action → Inspection → NCR Issued → Close-Out → Re-inspection`,
+            `Inspection → NCR Issued → Close-Out → Corrective Action`
+          ],
+          ans: 1,
+          exp: `التسلسل المنطقي الصحيح (B): فحص ← رصد المخالفة ← إصدار NCR ← إجراء تصحيحي ← إعادة فحص (Re-inspection) ← إغلاق (Close-Out).`
+        }
+      ],
+      l6: [
+        {
+          id: `u6-1`,
+          type: `Which is CORRECT`,
+          en: `Which core principle does CSI MasterFormat use to classify construction information?`,
+          ar: `ما المبدأ الأساسي الذي يستخدمه نظام CSI MasterFormat في تصنيف معلومات التشييد؟`,
+          opts: [
+            `Functional building systems used primarily for early conceptual budgeting.`,
+            `Work results and construction trades/materials ("How is the building constructed?").`,
+            `Alphabetical list of local suppliers and contractors.`,
+            `Project schedule milestones grouped by month.`
+          ],
+          ans: 1,
+          exp: `MasterFormat يصنف المعلومات حسب نتائج العمل (Work Results) للإجابة عن "كيف يُنفّذ المبنى؟" في التصميم التفصيلي والمواصفات والـ BOQ — الخيار (B)، بينما الأنظمة الوظيفية تخص UniFormat.`
+        },
+        {
+          id: `u6-2`,
+          type: `Classification`,
+          en: `In the MasterFormat six-digit number "07 54 00 Thermoplastic Membrane Roofing", what does "07" represent and where does waterproofing belong?`,
+          ar: `في الرمز السداسي "07 54 00"، ماذا يمثل الرقم "07" وأين يُصنف العزل المائي؟`,
+          opts: [
+            `07 is Subsection; waterproofing belongs in Division 09 Finishes.`,
+            `07 is Division (Thermal and Moisture Protection), which includes waterproofing and roofing.`,
+            `07 is Level 2 Section; roofing belongs in Division 03 Concrete.`,
+            `07 represents UniFormat Level 1 Exterior Shell.`
+          ],
+          ans: 1,
+          exp: `الرقمان الأولان هما Division، والقسم 07 هو Thermal and Moisture Protection ويشمل العزل المائي والحراري والأسقف (B).`
+        },
+        {
+          id: `u6-3`,
+          type: `Scenario Matching`,
+          en: `An estimator needs to prepare a preliminary conceptual budget for a new hospital before detailed drawings exist. Which classification system and Level 1 code should be used for HVAC and Electrical systems?`,
+          ar: `مُقدّر تكاليف يحتاج إعداد ميزانية مبدئية لمستشفى قبل توفر الرسومات التفصيلية. أي نظام تصنيف وأي رمز مستوى أول يستخدمه للتكييف والكهرباء؟`,
+          opts: [
+            `MasterFormat — Division 01`,
+            `UniFormat — Level 1 Code D (Services)`,
+            `UniFormat — Level 1 Code B (Shell)`,
+            `MasterFormat — Division 33`
+          ],
+          ans: 1,
+          exp: `في التقدير المفاهيمي المبكر نستخدم UniFormat (وليس MasterFormat)، والرمز الوظيفي للخدمات الميكانيكية والكهربائية هو D (Services) — الخيار (B).`
+        },
+        {
+          id: `u6-4`,
+          type: `Which is NOT true`,
+          en: `Which of the following MasterFormat division pairings is INCORRECT?`,
+          ar: `أي من أزواج أقسام MasterFormat التالية غير صحيح (INCORRECT)؟`,
+          opts: [
+            `Division 01 — General Requirements (Submittals, Temporary Facilities, Closeout)`,
+            `Division 14 — Conveying Equipment (Elevators & Escalators)`,
+            `Division 31 — Earthwork (Excavation & Grading)`,
+            `Division 21 — Electronic Safety and Security (CCTV & Fire Alarm)`
+          ],
+          ans: 3,
+          exp: `الزوج الخاطئ هو (D): القسم 21 يخص إطفاء الحريق (Fire Suppression)، بينما الأمن الإلكتروني وإنذار الحريق والكاميرات تقع في القسم 28 (Electronic Safety and Security)!`
+        },
+        {
+          id: `u6-5`,
+          type: `Classification`,
+          en: `In BIM-integrated contract and specification workflows, what do 4D and 5D BIM dimensions represent?`,
+          ar: `في تكامل BIM مع العقود والمواصفات، ماذا يمثل كل من البعدين 4D و 5D؟`,
+          opts: [
+            `4D = Sustainability, 5D = Facility Management`,
+            `4D = Construction Scheduling (Time), 5D = Cost Estimation`,
+            `4D = 3D Geometry, 5D = Structural Analysis`,
+            `4D = Cost Estimation, 5D = Construction Scheduling`
+          ],
+          ans: 1,
+          exp: `البعد الرابع 4D يربط النموذج بالجدول الزمني (Scheduling)، والبعد الخامس 5D يربطه بتقدير التكلفة (Cost Estimation) — الخيار (B). تذكّر فخ عكسهما في (D)!`
+        }
+      ]
+    };
+
+    const COMPREHENSIVE_EXAM = [
+      // L4 Questions (8)
+      {
+        id: `e1`, lec: `L4`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `A university has 100% completed architectural, structural, and MEP drawings and wants maximum budget certainty before awarding the contract. Which contract type is most appropriate?`,
+        ar: `جامعة لديها تصاميم مكتملة 100% وتريد أعلى يقين للميزانية قبل الترسية. ما العقد الأنسب؟`,
+        opts: [`Cost Plus Percentage Fee (CPPF)`, `Time and Materials (T&M)`, `Lump Sum (Fixed-Price) Contract`, `Unit Price Contract`],
+        ans: 2,
+        exp: `عند اكتمال التصميم والرغبة في أعلى يقين سعري، العقد المثالي هو Lump Sum (C). الخيار A و B بلا يقين سعري، و D للكميات المجهولة.`
+      },
+      {
+        id: `e2`, lec: `L4`, type: `not`, typeLabel: `Which is NOT true`,
+        en: `Which of the following is NOT true about Lump Sum contracts?`,
+        ar: `أي العبارات التالية غير صحيحة عن عقود المبلغ المقطوع (Lump Sum)؟`,
+        opts: [
+          `The contractor assumes most of the cost risk.`,
+          `Changes requested after contract award can be expensive for the owner.`,
+          `It is the best choice when project scope is poorly defined and quantities are unknown.`,
+          `It aligns well with the FIDIC Red Book when design is provided by the employer.`
+        ],
+        ans: 2,
+        exp: `العبارة الخاطئة هي (C): لأن Lump Sum لا يصلح أبداً للنطاق الغامض أو الكميات المجهولة (هذا دور Cost Plus أو Unit Price).`
+      },
+      {
+        id: `e3`, lec: `L4`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `In a Unit Price contract with an estimated excavation quantity of 2,000 m³ at SAR 40/m³, actual measured excavation turns out to be 2,500 m³. How is payment calculated?`,
+        ar: `في عقد سعر الوحدة بسعر 40 ريال/م³، كانت الكمية المقدرة 2,000 م³ والمنفذة فعلياً 2,500 م³. كيف يُحسب الدفع؟`,
+        opts: [
+          `Fixed at SAR 80,000 regardless of actual quantity`,
+          `SAR 100,000 (Unit Rate × Actual Measured Quantity)`,
+          `Cost of labor hours plus 15% contractor fee`,
+          `Contractor absorbs the extra 500 m³ as a Lump Sum risk`
+        ],
+        ans: 1,
+        exp: `الدفع في Unit Price = سعر الوحدة × الكمية الفعلية المقاسة = 40 × 2,500 = 100,000 ريال (B)، لأن المالك يتحمل تغيّر الكمية.`
+      },
+      {
+        id: `e4`, lec: `L4`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `Among Cost-Reimbursable contracts, which combination gives the owner the BEST protection against runaway costs while motivating contractor efficiency?`,
+        ar: `بين عقود التكلفة المستردة، أي نوعين يوفران أفضل حماية للمالك وتحفيز للمقاول؟`,
+        opts: [
+          `CPPF and T&M`,
+          `CPIF (Incentive Fee) and GMP (Guaranteed Maximum Price)`,
+          `CPPF only`,
+          `Unit Price and CPPF`
+        ],
+        ans: 1,
+        exp: `CPIF يربط الأتعاب بأهداف التوفير، وGMP يضع سقفاً أقصى لا تتجاوزه تكلفة المالك (B). أما CPPF فيضعف حافز التوفير.`
+      },
+      {
+        id: `e5`, lec: `L4`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `Following flash floods, a municipality needs immediate emergency bridge abutment repairs where scope cannot be defined prior to mobilization. Which contract should be selected?`,
+        ar: `بعد سيول مفاجئة، تحتاج أمانة مدينة لإصلاحات جسر طارئة فوراً دون نطاق محدد مسبقاً. أي عقد يُختار؟`,
+        opts: [`Lump Sum Contract`, `EPC / Turnkey`, `Time and Materials (T&M)`, `BOT Concession`],
+        ans: 2,
+        exp: `الإصلاحات الطارئة والبدء الفوري بنطاق غير محدد هما الحالة النموذجية لعقد Time & Materials (C).`
+      },
+      {
+        id: `e6`, lec: `L4`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `Which statement correctly distinguishes Design–Build (DB) from EPC / Turnkey?`,
+        ar: `أي عبارة تفرق بدقة بين Design–Build و EPC / Turnkey؟`,
+        opts: [
+          `DB uses FIDIC Silver Book, while EPC uses FIDIC Red Book.`,
+          `EPC typically covers industrial/energy facilities including commissioning and places the highest risk on the contractor (Silver Book), while DB uses the Yellow Book.`,
+          `Only DB offers single-point responsibility.`,
+          `In EPC, the owner retains full day-to-day control over detailed design.`
+        ],
+        ans: 1,
+        exp: `كلاهما يوفر نقطة مسؤولية واحدة، لكن EPC (Silver Book) يشمل التشغيل التجريبي Commissioning للمصانع ومحطات الطاقة بأقصى مخاطرة على المقاول (B).`
+      },
+      {
+        id: `e7`, lec: `L4`, type: `not`, typeLabel: `Which is NOT true`,
+        en: `Which of the following is NOT true about FIDIC standard contract forms?`,
+        ar: `أي العبارات التالية غير صحيحة حول عقود FIDIC؟`,
+        opts: [
+          `Red Book is used where the Employer provides the design (DBB).`,
+          `Yellow Book is for Plant and Design–Build where the Contractor designs and builds.`,
+          `Gold Book is for Design–Build–Operate (DBO) long-term projects.`,
+          `Green Book transfers the maximum industrial EPC turnkey risk to the contractor.`
+        ],
+        ans: 3,
+        exp: `العبارة غير الصحيحة هي (D): فالكتاب الأخضر Green Book مخصص للعقود القصيرة والبسيطة، أما أقصى مخاطرة EPC ففي Silver Book!`
+      },
+      {
+        id: `e8`, lec: `L4`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `A private consortium finances, builds, and holds legal ownership of a desalination plant for 20 years before transferring ownership back to the government. Which PPP model is this?`,
+        ar: `تحالف خاص يموّل ويبني ويتملك محطة تحلية لمدة 20 سنة ثم ينقل ملكيتها للدولة. ما هذا النموذج؟`,
+        opts: [`BOT`, `BOOT`, `BOO`, `DBB`],
+        ans: 1,
+        exp: `لأنه تملك المحطة أثناء الامتياز (Own) ثم نقلها للدولة في النهاية (Transfer) فهو BOOT (B).`
+      },
+
+      // L5 Questions (8)
+      {
+        id: `e9`, lec: `L5`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `During construction, a structural drawing notes concrete strength as 35 MPa while the technical specification states 40 MPa. What should the engineer/contractor do?`,
+        ar: `أثناء التنفيذ، ذكر المخطط الإنشائي قوة خرسانة 35 MPa بينما ذكرت المواصفات 40 MPa. ما التصرف الصحيح؟`,
+        opts: [
+          `Use 35 MPa automatically because drawings are visual.`,
+          `Use the average (37.5 MPa) without informing anyone.`,
+          `Consult the contract's Order of Precedence clause and issue a written RFI before proceeding.`,
+          `Discard both documents and ask the concrete supplier to decide.`
+        ],
+        ans: 2,
+        exp: `عند وجود تعارض بين الوثائق نراجع بند ترتيب الأولوية Order of Precedence ونوثق الأمر بطلب توضيح RFI (C).`
+      },
+      {
+        id: `e10`, lec: `L5`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `If a designer writes a Prescriptive specification detailing exact cement type, water-cement ratio (0.45), aggregate, and curing method, and the contractor follows it strictly yet the concrete fails performance, who generally bears design adequacy responsibility?`,
+        ar: `إذا كتب المصمم مواصفة وصفية دقيقة والتزم المقاول بها حرفياً ثم فشل الأداء، من يتحمل مسؤولية ملاءمة التصميم عادةً؟`,
+        opts: [
+          `The Owner / Designer who prescribed the solution`,
+          `The concrete batching plant driver`,
+          `The municipality inspector`,
+          `The subcontractor's safety officer`
+        ],
+        ans: 0,
+        exp: `في المواصفات الوصفية (Prescriptive) يتحكم المصمم في الحل والطريقة، فإذا التزم المقاول حرفياً تقع مسؤولية فشل التصميم الموصوف على المصمم/المالك (A).`
+      },
+      {
+        id: `e11`, lec: `L5`, type: `not`, typeLabel: `Which is NOT true`,
+        en: `Which of the following is NOT true about Proprietary Specifications?`,
+        ar: `أي مما يلي غير صحيح حول المواصفات التجارية (Proprietary Specifications)؟`,
+        opts: [
+          `A Closed proprietary specification permits only one specific manufacturer or product.`,
+          `An Open proprietary specification names a product but allows "or approved equivalent".`,
+          `A Semi-Open specification lists several approved manufacturers.`,
+          `Closed proprietary specifications always maximize price competition and lower bid prices.`
+        ],
+        ans: 3,
+        exp: `العبارة الخاطئة هي (D): المواصفة المغلقة (Closed) تقصر التوريد على علامة واحدة، مما يقلل المنافسة ويرفع الأسعار!`
+      },
+      {
+        id: `e12`, lec: `L5`, type: `order`, typeLabel: `Classification`,
+        en: `In CSI Three-Part Specification Format (e.g., Section 03 30 00), where should "Portland Cement Type I and Grade 500 Reinforcing Steel" be placed?`,
+        ar: `في التنسيق الثلاثي للمواصفة، أين توضع اشتراطات "أسمنت بورتلاند وحديد التسليح Grade 500"؟`,
+        opts: [`Part 1 — GENERAL`, `Part 2 — PRODUCTS`, `Part 3 — EXECUTION`, `Division 00 — Bidding`],
+        ans: 1,
+        exp: `توصيف المواد والمنتجات والمصنّعين مكانه دائماً Part 2 — PRODUCTS (B).`
+      },
+      {
+        id: `e13`, lec: `L5`, type: `not`, typeLabel: `Which is NOT true`,
+        en: `Which wording is ACCEPTABLE (should NOT be avoided) in professional technical specifications?`,
+        ar: `أي الصياغات التالية مقبولة مهنياً ولا يجب تجنبها في كتابة المواصفات؟`,
+        opts: [
+          `"Use high-quality paint as necessary."`,
+          `"Apply materials to the full satisfaction of the Engineer, etc."`,
+          `"Provide ready-mixed concrete with a minimum 28-day compressive strength of 40 MPa tested per ASTM C39."`,
+          `"Install suitable waterproofing using best available workmanship."`
+        ],
+        ans: 2,
+        exp: `الخيار (C) يستخدم أفعالاً إلزامية ومعياراً رقمياً قابلاً للقياس وكوداً مرجعياً (40 MPa, ASTM C39)، بينما الخيارات الأخرى تحتوي كلمات مطاطة مرفوضة ("high-quality", "etc.", "suitable").`
+      },
+      {
+        id: `e14`, lec: `L5`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `Which pairing of Warranty items and typical duration ranges is CORRECT according to the course slides?`,
+        ar: `أي مطابقة لمدد الضمان القياسية التالية صحيحة وفق السلايدات؟`,
+        opts: [
+          `General construction: 10–20 years; Roofing: 1 year`,
+          `General construction: 1 year; Elevators: 2 years; Waterproofing: 5–10 years; Roofing: 10–20 years`,
+          `Elevators: 15 years; HVAC Equipment: 1 year`,
+          `Waterproofing: 1 year; General construction: 10 years`
+        ],
+        ans: 1,
+        exp: `التدرج الصحيح في السلايدات (B): عام 1 سنة ← مصاعد 2 سنة ← تكييف 2–5 ← عزل مائي 5–10 ← أسقف 10–20 سنة.`
+      },
+      {
+        id: `e15`, lec: `L5`, type: `order`, typeLabel: `Sequencing`,
+        en: `What is the correct sequence for the Shop Drawing approval workflow?`,
+        ar: `ما الترتيب الصحيح لمسار اعتماد الرسومات التنفيذية (Shop Drawings)؟`,
+        opts: [
+          `Fabrication → Prepare Drawing → Consultant Review → Contractor Review`,
+          `Prepare Drawing → Contractor Review → Consultant Review → Approved/Revise → Fabrication & Installation`,
+          `Consultant Review → Fabrication → Prepare Drawing → Installation`,
+          `Prepare Drawing → Fabrication → Approved → Consultant Review`
+        ],
+        ans: 1,
+        exp: `لا تصنيع قبل اعتماد الاستشاري! الترتيب الصحيح (B): إعداد ← مراجعة المقاول ← مراجعة الاستشاري ← اعتماد ← تصنيع وتركيب.`
+      },
+      {
+        id: `e16`, lec: `L5`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `Before full concrete pouring or curtain wall installation begins, the contractor builds a full-scale sample panel to verify appearance and workmanship. What is this called and is it QA or QC?`,
+        ar: `قبل الصب أو تركيب الواجهات، ينفذ المقاول عينة كاملة الحجم للتحقق من الشكل وجودة الصنعة. ما اسمها وهل هي QA أم QC؟`,
+        opts: [
+          `Non-Conformance Report (NCR) — QC`,
+          `Mock-Up — Quality Assurance (QA)`,
+          `As-Built Drawing — QC`,
+          `Addendum — Procurement`
+        ],
+        ans: 1,
+        exp: `إنشاء عينة كاملة مسبقة لمنع الأخطاء وتثبيت معيار الجودة قبل الإنتاج يُسمى Mock-Up وهو من أدوات ضمان الجودة الوقائية QA (B).`
+      },
+
+      // L6 Questions (8)
+      {
+        id: `e17`, lec: `L6`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `Which comparison accurately captures the core difference between CSI MasterFormat and UniFormat?`,
+        ar: `أي مقارنة تلخص بدقة الفرق الجوهري بين MasterFormat و UniFormat؟`,
+        opts: [
+          `MasterFormat classifies by functional systems for early conceptual estimates; UniFormat classifies by work results.`,
+          `MasterFormat classifies by work results for detailed design/BOQ; UniFormat classifies by functional building systems for conceptual design and preliminary estimating.`,
+          `UniFormat has 50 divisions, while MasterFormat uses letters A through G.`,
+          `Both systems are used exclusively for facility demolition.`
+        ],
+        ans: 1,
+        exp: `MasterFormat = نتائج العمل (Work Results) للتفاصيل والمواصفات؛ UniFormat = الأنظمة الوظيفية (A–G) للتصميم المفاهيمي والتكلفة الأولية (B).`
+      },
+      {
+        id: `e18`, lec: `L6`, type: `order`, typeLabel: `Classification`,
+        en: `Which option shows the correct hierarchy of UniFormat from broadest to most detailed (Levels 1 to 4)?`,
+        ar: `أي خيار يظهر التسلسل الهرمي الصحيح لـ UniFormat من الأعم إلى الأدق (المستويات 1 إلى 4)؟`,
+        opts: [
+          `Detailed Component → Individual Element → Subsystem → Major System`,
+          `Major System (Level 1) → Subsystem (Level 2) → Individual Element (Level 3) → Detailed Component (Level 4)`,
+          `Division → Section → Subsection → Paragraph`,
+          `3D → 4D → 5D → 6D`
+        ],
+        ans: 1,
+        exp: `المستويات الأربعة لـ UniFormat تبدأ بالنظام الرئيسي (Level 1) ← النظام الفرعي (Level 2) ← العنصر الفردي (Level 3) ← المكون التفصيلي (Level 4) — الخيار (B).`
+      },
+      {
+        id: `e19`, lec: `L6`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `A specification writer needs to file clauses for "Temporary Site Facilities, Project Meetings, and Submittal Procedures". Which MasterFormat Division is correct?`,
+        ar: `معدّ مواصفات يريد تصنيف بنود "المرافق المؤقتة بالموقع، اجتماعات المشروع، وإجراءات التقديمات". أي قسم MasterFormat يختار؟`,
+        opts: [`Division 00`, `Division 01`, `Division 02`, `Division 31`],
+        ans: 1,
+        exp: `القسم 01 (General Requirements) هو "قسم إدارة المشروع" ويحتوي التقديمات والمرافق المؤقتة والاجتماعات وإغلاق المشروع (B).`
+      },
+      {
+        id: `e20`, lec: `L6`, type: `not`, typeLabel: `Which is NOT true`,
+        en: `Which of the following UniFormat Level 1 letter-to-system matches is INCORRECT?`,
+        ar: `أي تطابق من تطابقات المستوى الأول لـ UniFormat التالية غير صحيح؟`,
+        opts: [
+          `A — Substructure`,
+          `B — Shell`,
+          `D — Services`,
+          `G — Interiors`
+        ],
+        ans: 3,
+        exp: `التطابق الخاطئ هو (D): لأن Interiors رمزها C، بينما G رمز Building Sitework (أعمال الموقع العام)!`
+      },
+      {
+        id: `e21`, lec: `L6`, type: `scenario`, typeLabel: `Scenario Matching`,
+        en: `In a hospital project BOQ organized by MasterFormat, under which divisions should "Ceramic Floor Tiles", "Chilled-Water Air Handling Units", and "Access Control / CCTV" be placed respectively?`,
+        ar: `في جدول كميات مستشفى منظم وفق MasterFormat، أين توضع "بلاط السيراميك" و"وحدات مناولة الهواء" و"أنظمة الكاميرات والتحكم بالدخول" على الترتيب؟`,
+        opts: [
+          `07, 22, 26`,
+          `09, 23, 28`,
+          `04, 21, 26`,
+          `09, 22, 21`
+        ],
+        ans: 1,
+        exp: `البلاط تشطيبات = 09؛ التكييف HVAC = 23؛ الأمن الإلكتروني والكاميرات = 28 — الخيار (B).`
+      },
+      {
+        id: `e22`, lec: `L6`, type: `correct`, typeLabel: `Which is CORRECT`,
+        en: `What is the primary role of OmniClass in modern construction projects?`,
+        ar: `ما الدور الأساسي لنظام OmniClass في مشاريع التشييد الحديثة؟`,
+        opts: [
+          `It replaces ASTM testing standards for concrete.`,
+          `It provides a comprehensive multi-table classification framework for BIM and full facility lifecycle management, integrating MasterFormat and UniFormat.`,
+          `It is a Saudi municipal building permit form.`,
+          `It only classifies temporary scaffolding.`
+        ],
+        ans: 1,
+        exp: `OmniClass إطار تصنيف شامل متعدد الجداول لبيئة BIM وإدارة دورة حياة المبنى بالكامل، ويدمج جداول MasterFormat و UniFormat (B).`
+      },
+      {
+        id: `e23`, lec: `L6`, type: `not`, typeLabel: `Which is NOT true`,
+        en: `Which of the following statements about BIM Dimensions is NOT true?`,
+        ar: `أي العبارات التالية غير صحيحة حول أبعاد BIM؟`,
+        opts: [
+          `3D covers geometry and spatial visualization.`,
+          `4D integrates construction scheduling (time).`,
+          `5D integrates cost estimation and quantity takeoffs.`,
+          `6D represents traditional 2D paper shop drawings.`
+        ],
+        ans: 3,
+        exp: `العبارة غير الصحيحة هي (D): فالبعد 6D يمثل الاستدامة وأداء الأصل (Sustainability & Asset Performance)، و7D يمثل إدارة المرافق والتشغيل!`
+      },
+      {
+        id: `e24`, lec: `L6`, type: `order`, typeLabel: `Classification`,
+        en: `In MasterFormat six-digit numbering (e.g., 05 12 00 Structural Steel Framing), what do the three digit pairs represent from left to right?`,
+        ar: `في الترقيم السداسي لـ MasterFormat (مثل 05 12 00)، ماذا تمثل الأزواج الثلاثة من اليسار لليمين؟`,
+        opts: [
+          `Subsection → Section → Division`,
+          `Division → Level 2 Section → Subsection`,
+          `UniFormat System → Cost Code → Year`,
+          `Phase → Drawing Number → Page`
+        ],
+        ans: 1,
+        exp: `من اليسار إلى اليمين: Division (05) ثم Level 2 Section (12) ثم Subsection (00) — الخيار (B).`
+      }
+    ];
+
+    // ==================== APPLICATION STATE ====================
+    let appState = {
+      activeTab: `l4`,
+      theme: `light`,
+      fontScale: 1,
+      fontBtnId: `font-md`,
+      themeBtnId: `theme-light`,
+      openCards: [`c4-1`, `c5-1`, `c6-1`],
+      completedCards: [],
+      unitAnswers: {},
+      examAnswers: {},
+      reviewMode: false
+    };
+
+    let currentTrapFilter = `all`;
+    let currentDivFilter = `all`;
+    let currentExamLecFilter = `all`;
+    let currentExamTypeFilter = `all`;
+
+    // ==================== PERSISTENCE HELPERS ====================
+    async function saveState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        // Ignore persistence errors in standalone preview
+      }
+    }
+
+    function applyThemeAndFont() {
+      document.documentElement.setAttribute(`data-theme`, appState.theme || `light`);
+      document.documentElement.style.setProperty(`--font-scale`, String(appState.fontScale || 1));
+
+      [`theme-light`, `theme-warm`, `theme-dark`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle(`active`, id === appState.themeBtnId);
+      });
+      [`font-sm`, `font-md`, `font-lg`].forEach(function(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.toggle(`active`, id === appState.fontBtnId);
+      });
+    }
+
+    // ==================== HANDLERS (HOISTED FUNCTIONS) ====================
+    function setTheme(theme, btnId) {
+      appState.theme = theme;
+      appState.themeBtnId = btnId;
+      applyThemeAndFont();
+      saveState();
+    }
+
+    function setFontScale(scale, btnId) {
+      appState.fontScale = scale;
+      appState.fontBtnId = btnId;
+      applyThemeAndFont();
+      saveState();
+    }
+
+    function switchTab(tabKey) {
+      appState.activeTab = tabKey;
+      const tabs = [`l4`, `l5`, `l6`, `traps`, `exam`];
+      tabs.forEach(function(t) {
+        const btn = document.getElementById(`tab-btn-` + t);
+        const panel = document.getElementById(`panel-` + t);
+        if (btn) btn.classList.toggle(`active`, t === tabKey);
+        if (panel) panel.classList.toggle(`active`, t === tabKey);
+      });
+      saveState();
+    }
+
+    function selectContractScenario(key, btnEl) {
+      const container = document.getElementById(`l4-scenario-chips`);
+      if (container) {
+        container.querySelectorAll(`.choice-chip`).forEach(function(b) {
+          b.classList.remove(`active`);
+        });
+      }
+      if (btnEl) btnEl.classList.add(`active`);
+
+      const data = CONTRACT_SCENARIOS[key];
+      const out = document.getElementById(`l4-scenario-output`);
+      if (!data || !out) return;
+
+      out.innerHTML = `
+        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap: var(--space-sm); align-items:center;">
+          <strong style="color: var(--secondary); font-size: var(--subhead-size);">${data.title}</strong>
+          <span class="dossier-pill">${data.fidic}</span>
+        </div>
+        <p style="margin:0;"><strong>توزيع المخاطر:</strong> ${data.risk}</p>
+        <p style="margin:0; color: var(--on-surface-variant);"><strong>السبب الهندسي:</strong> ${data.why}</p>
+      `;
+    }
+
+    function toggleCard(cardId) {
+      const cardEl = document.getElementById(`card-` + cardId);
+      if (!cardEl) return;
+      const isOpen = cardEl.classList.toggle(`open`);
+      const idx = appState.openCards.indexOf(cardId);
+      if (isOpen && idx === -1) appState.openCards.push(cardId);
+      if (!isOpen && idx !== -1) appState.openCards.splice(idx, 1);
+      saveState();
+    }
+
+    function toggleAllCards(lec, openState) {
+      const list = LECTURE_CARDS[lec] || [];
+      list.forEach(function(c) {
+        const el = document.getElementById(`card-` + c.id);
+        if (el) el.classList.toggle(`open`, openState);
+        const idx = appState.openCards.indexOf(c.id);
+        if (openState && idx === -1) appState.openCards.push(c.id);
+        if (!openState && idx !== -1) appState.openCards.splice(idx, 1);
+      });
+      saveState();
+    }
+
+    function toggleCardComplete(cardId) {
+      const idx = appState.completedCards.indexOf(cardId);
+      if (idx === -1) appState.completedCards.push(cardId);
+      else appState.completedCards.splice(idx, 1);
+      renderLectureCards(`l4`);
+      renderLectureCards(`l5`);
+      renderLectureCards(`l6`);
+      updateKPIs();
+      saveState();
+    }
+
+    function filterDivisions(cat, btnEl) {
+      currentDivFilter = cat;
+      const wrap = document.getElementById(`div-filter-chips`);
+      if (wrap) {
+        wrap.querySelectorAll(`.choice-chip`).forEach(function(b) {
+          b.classList.remove(`active`);
+        });
+      }
+      if (btnEl) btnEl.classList.add(`active`);
+      renderDivisions();
+    }
+
+    function filterTraps(lec, btnEl) {
+      currentTrapFilter = lec;
+      const panel = document.getElementById(`panel-traps`);
+      if (panel) {
+        panel.querySelectorAll(`.choice-chip`).forEach(function(b) {
+          b.classList.remove(`active`);
+        });
+      }
+      if (btnEl) btnEl.classList.add(`active`);
+      renderTraps();
+    }
+
+    function answerUnitQuestion(lec, qId, optIdx) {
+      appState.unitAnswers[qId] = optIdx;
+      renderUnitQuiz(lec);
+      updateKPIs();
+      saveState();
+    }
+
+    function resetUnitQuiz(lec, btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مجدداً لتأكيد الإعادة`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `إعادة اختبار الوحدة`;
+      }
+      const qs = UNIT_QUIZZES[lec] || [];
+      qs.forEach(function(q) {
+        delete appState.unitAnswers[q.id];
+      });
+      renderUnitQuiz(lec);
+      updateKPIs();
+      saveState();
+    }
+
+    function answerExamQuestion(qId, optIdx) {
+      appState.examAnswers[qId] = optIdx;
+      renderExamArena();
+      updateKPIs();
+      saveState();
+    }
+
+    function toggleReviewMode() {
+      appState.reviewMode = !appState.reviewMode;
+      const btn = document.getElementById(`review-mode-btn`);
+      if (btn) {
+        btn.textContent = appState.reviewMode ? `إخفاء الحلول (وضع الاختبار)` : `تفعيل وضع المراجعة (إظهار الحلول)`;
+      }
+      renderExamArena();
+      saveState();
+    }
+
+    function resetExamArena(btn) {
+      if (btn && btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `اضغط مرة أخرى لتأكيد المسح`;
+        return;
+      }
+      if (btn) {
+        btn.dataset.armed = `false`;
+        btn.textContent = `إعادة الاختبار الشامل`;
+      }
+      appState.examAnswers = {};
+      appState.reviewMode = false;
+      const rBtn = document.getElementById(`review-mode-btn`);
+      if (rBtn) rBtn.textContent = `تفعيل وضع المراجعة (إظهار الحلول)`;
+      renderExamArena();
+      updateKPIs();
+      saveState();
+    }
+
+    function filterExamLecture(lec, btnEl) {
+      currentExamLecFilter = lec;
+      const btns = btnEl && btnEl.parentElement ? btnEl.parentElement.querySelectorAll(`.choice-chip`) : [];
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btnEl) btnEl.classList.add(`active`);
+      renderExamArena();
+    }
+
+    function filterExamType(qType, btnEl) {
+      currentExamTypeFilter = qType;
+      const btns = btnEl && btnEl.parentElement ? btnEl.parentElement.querySelectorAll(`.choice-chip`) : [];
+      btns.forEach(function(b) { b.classList.remove(`active`); });
+      if (btnEl) btnEl.classList.add(`active`);
+      renderExamArena();
+    }
+
+    function handleSearch(rawQuery) {
+      const q = (rawQuery || ``).trim();
+      const clearBtn = document.getElementById(`search-clear-btn`);
+      const panel = document.getElementById(`search-results-panel`);
+      const grid = document.getElementById(`search-results-grid`);
+      const summary = document.getElementById(`search-summary`);
+      if (clearBtn) clearBtn.classList.toggle(`visible`, q.length > 0);
+      if (!panel || !grid || !summary) return;
+
+      if (q.length < 2) {
+        panel.classList.remove(`active`);
+        grid.innerHTML = ``;
+        return;
+      }
+
+      const term = q.toLowerCase();
+      const hits = [];
+
+      [`l4`, `l5`, `l6`].forEach(function(lec) {
+        (LECTURE_CARDS[lec] || []).forEach(function(card) {
+          const hay = (card.title + ` ` + card.en + ` ` + card.ar + ` ` + card.trap).toLowerCase();
+          if (hay.indexOf(term) !== -1) {
+            hits.push({
+              meta: `بطاقة مفهوم · ` + card.code,
+              title: card.title,
+              snippet: card.ar.slice(0, 120) + `…`,
+              action: `jumpToCard('` + lec + `', '` + card.id + `')`
+            });
+          }
+        });
+      });
+
+      MASTERFORMAT_DIVISIONS.forEach(function(d) {
+        const hay = (d.num + ` ` + d.name + ` ` + d.ar).toLowerCase();
+        if (hay.indexOf(term) !== -1) {
+          hits.push({
+            meta: `MasterFormat Division ` + d.num,
+            title: d.num + ` — ` + d.name,
+            snippet: d.ar,
+            action: `jumpToTab('l6')`
+          });
+        }
+      });
+
+      TRAP_ROWS.forEach(function(r) {
+        const hay = (r.topic + ` ` + r.ok + ` ` + r.trap + ` ` + r.anchor).toLowerCase();
+        if (hay.indexOf(term) !== -1) {
+          hits.push({
+            meta: `شفرة قنص · ` + r.lec,
+            title: r.topic,
+            snippet: `✅ ` + r.ok,
+            action: `jumpToTab('traps')`
+          });
+        }
+      });
+
+      panel.classList.add(`active`);
+      summary.textContent = `نتائج البحث عن "` + q + `" (` + hits.length + `)`;
+
+      if (hits.length === 0) {
+        grid.innerHTML = `<p style="margin:0; color:var(--on-surface-variant);">لم يتم العثور على نتائج مطابقة. جرّب مصطلحاً آخر مثل: GMP أو 07 أو Silver أو QA أو UniFormat.</p>`;
+        return;
+      }
+
+      grid.innerHTML = hits.slice(0, 12).map(function(h) {
+        return `
+          <div class="search-hit">
+            <span class="search-hit-meta">${h.meta}</span>
+            <strong>${h.title}</strong>
+            <p style="margin:0; font-size: calc(var(--body-size) * 0.9); color: var(--on-surface-variant);">${h.snippet}</p>
+            <button type="button" class="btn btn-secondary" style="align-self:flex-start; margin-top:auto;" onclick="${h.action}">الانتقال للموضع</button>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function clearSearch() {
+      const inp = document.getElementById(`global-search`);
+      if (inp) inp.value = ``;
+      handleSearch(``);
+    }
+
+    function jumpToTab(tab) {
+      switchTab(tab);
+      const nav = document.querySelector(`.nav-tabs`);
+      if (nav) nav.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function jumpToCard(lec, cardId) {
+      switchTab(lec);
+      if (appState.openCards.indexOf(cardId) === -1) {
+        appState.openCards.push(cardId);
+        renderLectureCards(lec);
+        saveState();
+      }
+      const el = document.getElementById(`card-` + cardId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    // ==================== RENDER FUNCTIONS ====================
+    function renderLectureCards(lec) {
+      const container = document.getElementById(`cards-` + lec);
+      if (!container) return;
+      const cards = LECTURE_CARDS[lec] || [];
+      container.innerHTML = cards.map(function(c) {
+        const isOpen = appState.openCards.indexOf(c.id) !== -1;
+        const isDone = appState.completedCards.indexOf(c.id) !== -1;
+        return `
+          <article id="card-${c.id}" class="study-card ${isOpen ? `open` : ``} ${isDone ? `completed` : ``}">
+            <div class="study-card-header">
+              <button type="button" class="study-card-trigger" aria-expanded="${isOpen}" onclick="toggleCard('${c.id}')">
+                <span class="card-code">${c.code}</span>
+                <span class="card-title-text">${c.title}</span>
+              </button>
+              <div class="card-actions">
+                <button type="button" class="done-toggle ${isDone ? `checked` : ``}" onclick="toggleCardComplete('${c.id}')">
+                  ${isDone ? `✓ تم الإتقان` : `تحديد كمنجز`}
+                </button>
+                <button type="button" class="btn btn-secondary" style="min-height:44px; padding: var(--space-xs) var(--space-sm);" aria-label="توسيع أو طي البطاقة" onclick="toggleCard('${c.id}')">
+                  <i data-lucide="chevron-down" class="chevron-icon" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+            <div class="study-card-body">
+              <div class="bilingual-grid">
+                <div class="slide-verbatim-box">
+                  <span class="box-tag tag-en">النص الإنجليزي في السلايد (حرفياً)</span>
+                  <div>${c.en}</div>
+                </div>
+                <div class="arabic-explain-box">
+                  <div>
+                    <span class="box-tag tag-ar">الترجمة والشرح الهندسي</span>
+                    <p class="explain-text">${c.ar}</p>
+                  </div>
+                  <div class="trap-callout">
+                    <div class="trap-callout-title">موضع السؤال والفخ في الاختبار</div>
+                    <p>${c.trap}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join(``);
+      refreshIcons();
+    }
+
+    function renderHooks(lec) {
+      const container = document.getElementById(`hooks-` + lec);
+      if (!container) return;
+      const hooks = MEMORY_HOOKS[lec] || [];
+      container.innerHTML = hooks.map(function(h) {
+        return `
+          <div class="hook-card">
+            <span class="hook-badge">${h.badge}</span>
+            <h3 class="hook-title">${h.title}</h3>
+            <p class="hook-desc">${h.desc}</p>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderDivisions() {
+      const grid = document.getElementById(`divisions-grid`);
+      if (!grid) return;
+      const filtered = MASTERFORMAT_DIVISIONS.filter(function(d) {
+        return currentDivFilter === `all` || d.cat === currentDivFilter;
+      });
+      grid.innerHTML = filtered.map(function(d) {
+        return `
+          <div class="div-tile">
+            <span class="div-num">${d.num}</span>
+            <div>
+              <strong style="display:block; direction:ltr; text-align:right;">${d.name}</strong>
+              <span style="font-size: calc(var(--body-size) * 0.88); color: var(--on-surface-variant);">${d.ar}</span>
+            </div>
+          </div>
+        `;
+      }).join(``);
+    }
+
+    function renderTraps() {
+      const tbody = document.getElementById(`traps-tbody`);
+      if (!tbody) return;
+      const rows = TRAP_ROWS.filter(function(r) {
+        return currentTrapFilter === `all` || r.lec === currentTrapFilter;
+      });
+      tbody.innerHTML = rows.map(function(r) {
+        return `
+          <tr>
+            <td><span class="card-code">${r.lec}</span></td>
+            <td><strong dir="ltr">${r.topic}</strong></td>
+            <td class="badge-ok" dir="ltr" style="text-align:left;">✅ ${r.ok}</td>
+            <td class="badge-trap" dir="ltr" style="text-align:left;">❌ ${r.trap}</td>
+            <td><span class="hook-badge">${r.anchor}</span></td>
+          </tr>
+        `;
+      }).join(``);
+    }
+
+    function renderQuestionCard(q, idx, selectedIdx, handlerFnName, reviewMode) {
+      const letters = [`A`, `B`, `C`, `D`];
+      const answered = typeof selectedIdx === `number`;
+      const showResult = answered || reviewMode;
+      const isRight = answered && selectedIdx === q.ans;
+
+      const optionsHtml = q.opts.map(function(opt, i) {
+        let cls = `option-btn`;
+        if (showResult) {
+          if (i === q.ans) cls += ` correct`;
+          else if (answered && i === selectedIdx) cls += ` wrong`;
+        }
+        return `
+          <button type="button" class="${cls}" ${answered ? `disabled` : ``} onclick="${handlerFnName}('${q.id}', ${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `;
+      }).join(``);
+
+      let fbClass = `q-feedback`;
+      let fbTitle = ``;
+      if (showResult) {
+        fbClass += ` visible ` + (answered ? (isRight ? `ok` : `bad`) : `ok`);
+        if (answered) {
+          fbTitle = isRight ? `إجابة صحيحة! (${letters[q.ans]})` : `فخ! إجابتك (${letters[selectedIdx]}) غير صحيحة — الصحيح (${letters[q.ans]})`;
+        } else {
+          fbTitle = `الإجابة النموذجية (${letters[q.ans]}) — وضع المراجعة`;
+        }
+      }
+
+      return `
+        <div class="quiz-q-card">
+          <div class="q-header">
+            <span class="card-code">سؤال ${idx + 1}${q.lec ? ` · ` + q.lec : ``}</span>
+            <span class="q-type-tag">${q.typeLabel || q.type}</span>
+          </div>
+          <p class="q-prompt-en">${q.en}</p>
+          <p class="q-prompt-ar">${q.ar}</p>
+          <div class="options-list">${optionsHtml}</div>
+          <div class="${fbClass}">
+            <strong>${fbTitle}:</strong> ${q.exp}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderUnitQuiz(lec) {
+      const container = document.getElementById(`quiz-` + lec);
+      if (!container) return;
+      const qs = UNIT_QUIZZES[lec] || [];
+      container.innerHTML = qs.map(function(q, idx) {
+        const selected = appState.unitAnswers[q.id];
+        return renderQuestionCard(q, idx, selected, `answerUnitQuestionWrapper_` + lec, false);
+      }).join(``);
+    }
+
+    // Dedicated hoisted wrappers for unit quizzes
+    function answerUnitQuestionWrapper_l4(qId, optIdx) { answerUnitQuestion(`l4`, qId, optIdx); }
+    function answerUnitQuestionWrapper_l5(qId, optIdx) { answerUnitQuestion(`l5`, qId, optIdx); }
+    function answerUnitQuestionWrapper_l6(qId, optIdx) { answerUnitQuestion(`l6`, qId, optIdx); }
+
+    function renderExamArena() {
+      const container = document.getElementById(`exam-questions-container`);
+      if (!container) return;
+
+      const filtered = COMPREHENSIVE_EXAM.filter(function(q) {
+        const matchLec = currentExamLecFilter === `all` || q.lec === currentExamLecFilter;
+        const matchType = currentExamTypeFilter === `all` || q.type === currentExamTypeFilter;
+        return matchLec && matchType;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="figure-card">لا توجد أسئلة مطابقة لهذا التصفية المزدوجة. اختر "الكل" لعرض جميع الأسئلة.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(function(q, idx) {
+        const selected = appState.examAnswers[q.id];
+        return renderQuestionCard(q, idx, selected, `answerExamQuestion`, appState.reviewMode);
+      }).join(``);
+    }
+
+    function updateKPIs() {
+      const totalCards = LECTURE_CARDS.l4.length + LECTURE_CARDS.l5.length + LECTURE_CARDS.l6.length;
+      const doneCards = appState.completedCards.length;
+      const cardsEl = document.getElementById(`kpi-cards`);
+      if (cardsEl) cardsEl.textContent = doneCards + ` / ` + totalCards;
+
+      let unitTotal = 0;
+      let unitCorrect = 0;
+      let unitAnswered = 0;
+      [`l4`, `l5`, `l6`].forEach(function(lec) {
+        (UNIT_QUIZZES[lec] || []).forEach(function(q) {
+          unitTotal++;
+          const ans = appState.unitAnswers[q.id];
+          if (typeof ans === `number`) {
+            unitAnswered++;
+            if (ans === q.ans) unitCorrect++;
+          }
+        });
+      });
+      const uEl = document.getElementById(`kpi-unit-quizzes`);
+      const uPctEl = document.getElementById(`kpi-unit-pct`);
+      if (uEl) uEl.textContent = unitCorrect + ` / ` + unitTotal;
+      if (uPctEl) {
+        const pct = unitAnswered > 0 ? Math.round((unitCorrect / unitAnswered) * 100) : 0;
+        uPctEl.textContent = `دقة الإجابات: ` + pct + `% (تم حل ` + unitAnswered + `)`;
+      }
+
+      let examCorrect = 0;
+      let examAnswered = 0;
+      COMPREHENSIVE_EXAM.forEach(function(q) {
+        const ans = appState.examAnswers[q.id];
+        if (typeof ans === `number`) {
+          examAnswered++;
+          if (ans === q.ans) examCorrect++;
+        }
+      });
+      const eEl = document.getElementById(`kpi-exam`);
+      const ePctEl = document.getElementById(`kpi-exam-pct`);
+      const pctExam = examAnswered > 0 ? Math.round((examCorrect / COMPREHENSIVE_EXAM.length) * 100) : 0;
+      if (eEl) eEl.textContent = examCorrect + ` / ` + COMPREHENSIVE_EXAM.length;
+      if (ePctEl) ePctEl.textContent = examAnswered === 0 ? `جاهز للتحدي` : `نسبة الإتقان: ` + pctExam + `%`;
+
+      const pText = document.getElementById(`exam-progress-text`);
+      const sText = document.getElementById(`exam-score-text`);
+      const pBar = document.getElementById(`exam-progress-bar`);
+      if (pText) pText.textContent = `تمت الإجابة على ` + examAnswered + ` من ` + COMPREHENSIVE_EXAM.length + ` سؤالاً`;
+      if (sText) sText.textContent = `النتيجة: ` + examCorrect + ` / ` + COMPREHENSIVE_EXAM.length + ` (` + pctExam + `%)`;
+      if (pBar) pBar.style.width = Math.round((examAnswered / COMPREHENSIVE_EXAM.length) * 100) + `%`;
+    }
+
+    function refreshIcons() {
+      try {
+        if (window.lucide && typeof window.lucide.createIcons === `function`) {
+          window.lucide.createIcons();
+        }
+      } catch (e) {
+        // Icon library optional fallback
+      }
+    }
+
+    // ==================== INITIALIZATION ====================
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === `object`) {
+            appState = Object.assign({}, appState, saved);
+          }
+        }
+      } catch (e) {
+        // Proceed with defaults
+      }
+
+      applyThemeAndFont();
+      switchTab(appState.activeTab || `l4`);
+      selectContractScenario(`villa`, document.querySelector(`#l4-scenario-chips .choice-chip`));
+
+      renderLectureCards(`l4`);
+      renderLectureCards(`l5`);
+      renderLectureCards(`l6`);
+
+      renderHooks(`l4`);
+      renderHooks(`l5`);
+      renderHooks(`l6`);
+
+      renderDivisions();
+      renderTraps();
+
+      renderUnitQuiz(`l4`);
+      renderUnitQuiz(`l5`);
+      renderUnitQuiz(`l6`);
+
+      const rBtn = document.getElementById(`review-mode-btn`);
+      if (rBtn && appState.reviewMode) {
+        rBtn.textContent = `إخفاء الحلول (وضع الاختبار)`;
+      }
+      renderExamArena();
+      updateKPIs();
+      refreshIcons();
+
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      } catch (e) {
+        // Ignore if outside iframe host
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
